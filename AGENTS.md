@@ -49,6 +49,7 @@ Apply these conventions to math authored or adapted for knowledge notes. Preserv
 ### Syntax and relations
 
 - Use Typst for all inline and display math, not LaTeX. Use the existing Typst Mate and Physica setup; do not change plugin settings as part of notation-only edits.
+- Prefer display math for standalone formulas. Put separate formulas on separate lines with explicit Typst line breaks when they share a display block. Keep short symbols, shapes, and local conditions inline.
 - Use Physica's `vb`, `grad`, `dv`, and `pdv` for bold objects, gradients, total derivatives, and partial derivatives.
 - Use `^T` exclusively for transpose. Do not use it for a power whose exponent is the terminal index `T`; use another locally defined exponent symbol.
 - Use `:=` for definitions, `<-` for assignments, and `=` for mathematical equality, not assignment.
@@ -64,7 +65,8 @@ Apply these conventions to math authored or adapted for knowledge notes. Preserv
 | Matrix or tensor | Uppercase Latin or Greek letter styled with `vb` | `vb(W)`, `vb(Theta)` |
 | Function | Plain lowercase single-letter name, regardless of return type; descriptive names follow the rules below | `f(vb(x))`, `sigma(x)` |
 
-- The closed list of uppercase scalar exceptions is `C` for SVM regularization, `H` for height, `W` for width, `T` for the final time/token index, and `L` for the final network layer. Other scalar counts and dimensions use lowercase symbols.
+- The closed list of uppercase scalar exceptions is `C` for SVM regularization, `H` for height, `W` for width, `T` for the final time/token index, and `L` for the final network layer. Use `H` also for Shannon entropy and cross-entropy, distinguished by their inputs: `H(vb(p))` and `H(vb(p), vb(q))`. These functions are exceptions to lowercase function naming. Other scalar counts and dimensions use lowercase symbols.
+- Use blackboard-bold `EE` for expectation, such as `EE[x]` and `EE[vb(x)]`.
 - A matrix or tensor may use a lowercase Greek letter when its uppercase form is visually ambiguous with a Latin letter, such as `vb(alpha)` instead of `vb(Alpha)`.
 - Use `vb(Theta)` for model parameters, treating the parameter symbol as a matrix/tensor symbol for naming purposes. This convention does not assert that heterogeneous parameters form one rectangular matrix; describe actual shapes accurately.
 - Use lowercase, unbold symbols for scalar components: `w_(i,j)` is an entry of `vb(W)`, while `vb(x)_i` denotes an indexed whole vector. Define sample, feature, and other index meanings locally.
@@ -77,9 +79,9 @@ For example, `$vb(y) := f(vb(x))$` uses a plain function name even though its ou
 ### Multi-letter names and suffixes
 
 - Quote displayed multi-letter value and function names: `$"Accuracy"$`, `$"Softmax"(vb(x))$`, and `$"Sigmoid"(x)$`. Prefer single-letter symbols when practical.
-- Capitalize the first word of ordinary descriptive names, using sentence case: `"Cross entropy"`. Preserve established spellings such as `"ReLU"`, `"MSE"`, and `"IoU"`.
+- Capitalize the first word of ordinary descriptive names, using sentence case: `"Learning rate"`. Preserve established spellings such as `"ReLU"`, `"MSE"`, and `"IoU"`.
 - Keep ordinary non-ML mathematical function names lowercase, such as max, min, argmax, argmin, exp, log, sin, and cos. Use unquoted Typst built-ins where available; use `op("argmax")` for an operator that is not predefined. ML-specific functions such as Softmax and Sigmoid are not lowercase exceptions.
-- This quoting rule concerns displayed names, not source tokens for individual Greek symbols or Typst/Physica commands. Keep `alpha`, `Theta`, `vb`, `cal`, `grad`, `dv`, `pdv`, `abs`, and `norm` as syntax, not quoted names.
+- This quoting rule concerns displayed names, not source tokens for individual Greek symbols or Typst/Physica commands. Keep `alpha`, `Theta`, `EE`, `vb`, `cal`, `grad`, `dv`, `pdv`, `abs`, and `norm` as syntax, not quoted names.
 - Retain object styling for descriptive value names, such as `vb("Embedding")` and `cal("Training set")`. Define the object's type explicitly when a long name no longer distinguishes vector and matrix case. Function names remain plain.
 - Descriptive suffixes are lowercase and quoted, such as `x_"train"` and `cal(D)_"test"`. Ordinary mathematical indices such as `i` and `j` remain unquoted.
 
