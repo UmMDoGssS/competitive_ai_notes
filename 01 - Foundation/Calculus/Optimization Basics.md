@@ -62,9 +62,9 @@ Then $0 < eta < 2/beta$ guarantees a loss decrease at nonstationary points for f
 ### Stochastic gradients
 For per-example losses $cal(L)_i$ and a uniformly sampled batch $cal(B) subset.eq {1, dots, n}$ of fixed positive size:
 $$
-cal(L) := 1/n sum_(i=1)^n cal(L)_i \
-vb(g) := 1/abs(cal(B)) sum_(i in cal(B)) grad cal(L)_i \
-EE[vb(g)] = grad cal(L)
+cal(L) &:= 1/n sum_(i=1)^n cal(L)_i \
+vb(g) &:= 1/abs(cal(B)) sum_(i in cal(B)) grad cal(L)_i \
+EE[vb(g)] &= grad cal(L)
 $$
 The expectation holds at fixed parameters. A batch update can increase the full loss, even when its gradient estimate is unbiased.
 
@@ -75,13 +75,13 @@ cal(L)(w) := w^2
 $$
 With $eta := 0.25$:
 $$
-w <- 0.5 \
-cal(L)(0.5) = 0.25
+w &<- 0.5 \
+cal(L)(0.5) &= 0.25
 $$
 With $eta := 1.5$, the same starting point gives:
 $$
-w <- -2 \
-cal(L)(-2) = 4
+w &<- -2 \
+cal(L)(-2) &= 4
 $$
 The gradient is correct in both cases.
 
