@@ -41,14 +41,14 @@ A linear layer adds the same bias vector $vb(b) in RR^m$ to every output row.
 
 ### Norms and projections
 $$
-norm(vb(x)) = sqrt(sum_(i=1)^d x_i^2) \
-norm(vb(x))_1 := sum_(i=1)^d abs(x_i) \
-norm(vb(A)) = sqrt(sum_(i=1)^m sum_(j=1)^d a_(i,j)^2)
+norm(vb(x)) &= sqrt(sum_(i=1)^d x_i^2) \
+norm(vb(x))_1 &:= sum_(i=1)^d abs(x_i) \
+norm(vb(A)) &= sqrt(sum_(i=1)^m sum_(j=1)^d a_(i,j)^2)
 $$
 The defaults are the Euclidean vector norm and Frobenius matrix norm. For nonzero vectors:
 $$
-cos(theta) = frac(vb(x)^T vb(y), norm(vb(x)) norm(vb(y))) \
-vb(p) := frac(vb(y)^T vb(x), vb(y)^T vb(y)) vb(y)
+cos(theta) &= frac(vb(x)^T vb(y), norm(vb(x)) norm(vb(y))) \
+vb(p) &:= frac(vb(y)^T vb(x), vb(y)^T vb(y)) vb(y)
 $$
 Here $theta$ is their angle, and $vb(p)$ projects $vb(x)$ onto the line through $vb(y)$. Orthogonal vectors have zero dot product.
 
@@ -63,10 +63,10 @@ $$
 
 ## Example
 $$
-vb(A) := mat(delim: "[", 1, 2; 3, 4) \
-vb(x) := vec(delim: "[", 1, 2) \
-vb(A) vb(x) = vec(delim: "[", 5, 11) \
-norm(vb(x)) = sqrt(5)
+vb(A) &:= mat(delim: "[", 1, 2; 3, 4) \
+vb(x) &:= vec(delim: "[", 1, 2) \
+vb(A) vb(x) &= vec(delim: "[", 5, 11) \
+norm(vb(x)) &= sqrt(5)
 $$
 
 # 03. References
