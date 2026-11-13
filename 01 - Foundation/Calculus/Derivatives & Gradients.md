@@ -30,14 +30,14 @@ A partial derivative varies one coordinate while holding the others fixed. A gra
 ### Scalar rules
 For scalar $z$ and constant $a$:
 $$
-dv(z^a, z) = a z^(a-1) \
-dv(exp(z), z) = exp(z) \
-dv(log(z), z) = 1/z
+dv(z^a, z) &= a z^(a-1) \
+dv(exp(z), z) &= exp(z) \
+dv(log(z), z) &= 1/z
 $$
 The logarithm rule requires $z > 0$. The power rule applies where the real-valued power is differentiable.
 $$
-dv((u(z) v(z)), z) = dv(u, z) v(z) + u(z) dv(v, z) \
-dv(u(v(z)), z) = dv(u, v) dv(v, z)
+dv((u(z) v(z)), z) &= dv(u, z) v(z) + u(z) dv(v, z) \
+dv(u(v(z)), z) &= dv(u, v) dv(v, z)
 $$
 
 ### Chain rule and backpropagation
@@ -50,12 +50,12 @@ Backpropagation applies this rule repeatedly. Contributions from multiple paths 
 ### Useful gradients
 For constant $vb(a) in RR^d$, $vb(X) in RR^(n times d)$, and $vb(y) in RR^n$:
 $$
-grad_(vb(x)) (vb(a)^T vb(x)) = vb(a) \
-grad_(vb(x)) norm(vb(x))^2 = 2 vb(x)
+grad_(vb(x)) (vb(a)^T vb(x)) &= vb(a) \
+grad_(vb(x)) norm(vb(x))^2 &= 2 vb(x)
 $$
 $$
-cal(L)(vb(w)) := norm(vb(X) vb(w) - vb(y))^2 \
-grad_(vb(w)) cal(L) = 2 vb(X)^T (vb(X) vb(w) - vb(y))
+cal(L)(vb(w)) &:= norm(vb(X) vb(w) - vb(y))^2 \
+grad_(vb(w)) cal(L) &= 2 vb(X)^T (vb(X) vb(w) - vb(y))
 $$
 
 ### Local approximations
@@ -69,8 +69,8 @@ The gradient gives first-order change. The Hessian describes curvature. A zero g
 ## Example
 The chain rule gives:
 $$
-cal(L)(w) := (2w - 3)^2 \
-dv(cal(L), w) = 4(2w - 3)
+cal(L)(w) &:= (2w - 3)^2 \
+dv(cal(L), w) &= 4(2w - 3)
 $$
 At $w := 1$, the derivative is $-4$.
 
