@@ -35,9 +35,9 @@ Terms with $p_i = 0$ contribute zero, including $0 log(0)$. If $p_i > 0$ but $q_
 
 ## Properties
 $$
-H(vb(p),vb(q)) = H(vb(p)) + "KL"(vb(p),vb(q)) \
-0 <= H(vb(p)) <= log(c) \
-"KL"(vb(p),vb(q)) >= 0
+H(vb(p),vb(q)) &= H(vb(p)) + "KL"(vb(p),vb(q)) \
+0 &<= H(vb(p)) <= log(c) \
+"KL"(vb(p),vb(q)) &>= 0
 $$
 - A point mass gives zero entropy. The uniform distribution gives the maximum.
 - KL divergence equals zero exactly when $vb(p) = vb(q)$.
@@ -63,8 +63,8 @@ With conditionally independent labels, the summed loss is the negative condition
 ## Example
 For the distributions:
 $$
-vb(p) := vec(delim: "[", 0.5,0.5) \
-vb(q) := vec(delim: "[", 0.75,0.25)
+vb(p) &:= vec(delim: "[", 0.5,0.5) \
+vb(q) &:= vec(delim: "[", 0.75,0.25)
 $$
 The entropy, cross-entropy, and divergence are:
 $$
