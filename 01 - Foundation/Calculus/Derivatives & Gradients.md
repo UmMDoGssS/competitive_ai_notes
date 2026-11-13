@@ -10,11 +10,18 @@ Derivative rules, shapes, and local approximations used in backpropagation and o
 ## Definition
 Let $vb(x) in RR^d$, $f: RR^d -> RR$, and $g: RR^d -> RR^m$. Assume differentiability where derivatives are used.
 
-| Object | Definition | Shape |
-| --- | --- | --- |
-| Gradient | $grad f(vb(x)) := vec(delim: "[", pdv(f, x_1), dots, pdv(f, x_d))$ | $d times 1$ |
-| Jacobian | $vb(J)_(i,j) := pdv(g(vb(x))_i, x_j)$ | $m times d$ |
-| Hessian | $vb(H)_(i,j) := pdv(pdv(f, x_i), x_j)$ | $d times d$ |
+**Gradient** ($d times 1$):
+$$
+grad f(vb(x)) := vec(delim: "[", pdv(f, x_1), dots, pdv(f, x_d))
+$$
+**Jacobian** ($m times d$):
+$$
+vb(J)_(i,j) := pdv(g(vb(x))_i, x_j)
+$$
+**Hessian** ($d times d$):
+$$
+vb(H)_(i,j) := pdv(pdv(f, x_i), x_j)
+$$
 
 A partial derivative varies one coordinate while holding the others fixed. A gradient collects all partial derivatives of a scalar function.
 
@@ -23,13 +30,13 @@ A partial derivative varies one coordinate while holding the others fixed. A gra
 ### Scalar rules
 For scalar $z$ and constant $a$:
 $$
-dv(z^a, z) = a z^(a-1) quad
-dv(exp(z), z) = exp(z) quad
+dv(z^a, z) = a z^(a-1) \
+dv(exp(z), z) = exp(z) \
 dv(log(z), z) = 1/z
 $$
 The logarithm rule requires $z > 0$. The power rule applies where the real-valued power is differentiable.
 $$
-dv((u(z) v(z)), z) = dv(u, z) v(z) + u(z) dv(v, z) quad
+dv((u(z) v(z)), z) = dv(u, z) v(z) + u(z) dv(v, z) \
 dv(u(v(z)), z) = dv(u, v) dv(v, z)
 $$
 
@@ -43,11 +50,11 @@ Backpropagation applies this rule repeatedly. Contributions from multiple paths 
 ### Useful gradients
 For constant $vb(a) in RR^d$, $vb(X) in RR^(n times d)$, and $vb(y) in RR^n$:
 $$
-grad_(vb(x)) (vb(a)^T vb(x)) = vb(a) quad
+grad_(vb(x)) (vb(a)^T vb(x)) = vb(a) \
 grad_(vb(x)) norm(vb(x))^2 = 2 vb(x)
 $$
 $$
-cal(L)(vb(w)) := norm(vb(X) vb(w) - vb(y))^2 quad
+cal(L)(vb(w)) := norm(vb(X) vb(w) - vb(y))^2 \
 grad_(vb(w)) cal(L) = 2 vb(X)^T (vb(X) vb(w) - vb(y))
 $$
 
@@ -60,7 +67,12 @@ $$
 The gradient gives first-order change. The Hessian describes curvature. A zero gradient alone does not identify a minimum.
 
 ## Example
-For $cal(L)(w) := (2w - 3)^2$, the chain rule gives $dv(cal(L), w) = 4(2w - 3)$. At $w := 1$, the derivative is $-4$.
+The chain rule gives:
+$$
+cal(L)(w) := (2w - 3)^2 \
+dv(cal(L), w) = 4(2w - 3)
+$$
+At $w := 1$, the derivative is $-4$.
 
 # 03. References
 - [[Vectors & Matrices]]
