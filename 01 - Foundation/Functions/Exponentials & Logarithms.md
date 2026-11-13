@@ -10,8 +10,8 @@ Exponential and logarithm identities for likelihoods, probability normalization,
 ## Definition
 The natural exponential $exp: RR -> (0,infinity)$ and natural logarithm $log: (0,infinity) -> RR$ are inverses:
 $$
-log(exp(a)) = a \
-exp(log(x)) = x
+log(exp(a)) &= a \
+exp(log(x)) &= x
 $$
 All logarithms below are natural. Let $a,b in RR$ and $x,y > 0$.
 
@@ -19,11 +19,11 @@ All logarithms below are natural. Let $a,b in RR$ and $x,y > 0$.
 
 ### Identities and monotonicity
 $$
-exp(a+b) = exp(a) exp(b) \
-exp(-a) = 1/exp(a) \
-log(x y) = log(x) + log(y) \
-log(x/y) = log(x) - log(y) \
-log(x^a) = a log(x)
+exp(a+b) &= exp(a) exp(b) \
+exp(-a) &= 1/exp(a) \
+log(x y) &= log(x) + log(y) \
+log(x/y) &= log(x) - log(y) \
+log(x^a) &= a log(x)
 $$
 For a base $b > 0$, $b != 1$:
 $$
@@ -43,8 +43,8 @@ $$
 ### Log-sum-exp
 For finite logits $vb(z) in RR^d$, with $d >= 1$:
 $$
-m := max_i z_i \
-s(vb(z)) := log(sum_(i=1)^d exp(z_i)) = m + log(sum_(i=1)^d exp(z_i-m))
+m &:= max_i z_i \
+s(vb(z)) &:= log(sum_(i=1)^d exp(z_i)) = m + log(sum_(i=1)^d exp(z_i-m))
 $$
 Subtracting the maximum prevents overflow in the exponentials. Useful bounds are:
 $$
@@ -63,8 +63,8 @@ $$
 
 ## Example
 $$
-vb(z) := vec(delim: "[", 1000,1001) \
-s(vb(z)) = 1001 + log(1 + exp(-1)) approx 1001.3133
+vb(z) &:= vec(delim: "[", 1000,1001) \
+s(vb(z)) &= 1001 + log(1 + exp(-1)) approx 1001.3133
 $$
 Direct exponentiation overflows in standard 64-bit floating-point arithmetic. The shifted expression stays finite.
 
