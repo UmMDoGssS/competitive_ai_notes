@@ -12,7 +12,7 @@ A population is the distribution of interest. A sample contains observed draws. 
 
 Let $cal(D) := (x_i)_(i=1)^n$ contain independent, identically distributed observations. Let $vb(Theta)$ denote model parameters.
 $$
-l(vb(Theta)) := product_(i=1)^n p(x_i | vb(Theta)) quad
+l(vb(Theta)) := product_(i=1)^n p(x_i | vb(Theta)) \
 cal(L)_"nll"(vb(Theta)) := -sum_(i=1)^n log p(x_i | vb(Theta))
 $$
 The likelihood $l$ varies parameters while holding data fixed. It is not a probability distribution over parameters.
@@ -23,8 +23,8 @@ NLL means negative log-likelihood. Use densities for continuous observations and
 ### Sample estimates
 For population mean $mu$ and finite variance $sigma^2$:
 $$
-hat(mu) := 1/n sum_(i=1)^n x_i quad
-s^2 := frac(1,n-1) sum_(i=1)^n (x_i-hat(mu))^2 quad
+hat(mu) := 1/n sum_(i=1)^n x_i \
+s^2 := frac(1,n-1) sum_(i=1)^n (x_i-hat(mu))^2 \
 "Var"(hat(mu)) = sigma^2/n
 $$
 The sample mean and $s^2$ are unbiased under these assumptions, with $n > 1$ for $s^2$.
@@ -52,7 +52,7 @@ An isotropic zero-mean Gaussian prior on weights gives a squared-norm penalty on
 ## Example
 For an observed sequence of eight successes and two failures, a Bernoulli likelihood is:
 $$
-l(theta) = theta^8 (1-theta)^2 quad
+l(theta) = theta^8 (1-theta)^2 \
 hat(theta)_"mle" = 8/10 = 0.8
 $$
 
