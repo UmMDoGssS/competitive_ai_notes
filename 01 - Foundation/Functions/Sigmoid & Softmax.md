@@ -14,14 +14,21 @@ For a finite real input $z$:
 $$
 sigma(z) := frac(1, 1 + exp(-z))
 $$
-Its output lies in $(0, 1)$, with $sigma(0) = 1/2$.
+Its output lies in $(0, 1)$.
+$$
+sigma(0) = 1/2
+$$
 
 ### Softmax
 Let $vb(z) in RR^k$ be a column vector of finite logits, or unnormalized scores, for $k >= 2$ classes. For $i = 1, dots, k$:
 $$
 p_i := "Softmax"(vb(z))_i = frac(exp(z_i), sum_(j=1)^k exp(z_j))
 $$
-Each $p_i$ lies in $(0, 1)$, and $sum_(i=1)^k p_i = 1$. Normalize over classes for one example, not across examples.
+Each $p_i$ lies in $(0, 1)$.
+$$
+sum_(i=1)^k p_i = 1
+$$
+Normalize over classes for one example, not across examples.
 
 ## Explanation
 - **Sigmoid:** Use one output for binary classification, or apply it elementwise for multilabel classification. The outputs need not sum to one.
@@ -53,7 +60,7 @@ $$
 ### Numerical stability
 Adding the same constant to every logit leaves softmax unchanged. Subtract the largest logit to avoid exponential overflow:
 $$
-m := max_(1 <= j <= k) z_j quad
+m := max_(1 <= j <= k) z_j \
 p_i = frac(exp(z_i - m), sum_(j=1)^k exp(z_j - m))
 $$
 Small probabilities can still underflow. Floating-point outputs can reach zero or one, unlike the exact finite-logit values.
@@ -61,9 +68,11 @@ Small probabilities can still underflow. Floating-point outputs can reach zero o
 For training, use loss functions that accept logits directly. For log probabilities, use log-softmax rather than taking the logarithm of computed softmax probabilities.
 
 ## Example
-With two logits $z_1 := 0$ and $z_2 := log(3)$:
+With two logits:
 $$
-p_1 = frac(1, 1 + 3) = 1/4 quad
+z_1 := 0 \
+z_2 := log(3) \
+p_1 = frac(1, 1 + 3) = 1/4 \
 p_2 = frac(3, 1 + 3) = 3/4 = sigma(log(3))
 $$
 Adding $1000$ to both logits gives the same probabilities. Subtracting their maximum keeps the exponentials safe to evaluate.
