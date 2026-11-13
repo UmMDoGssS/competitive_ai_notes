@@ -10,9 +10,9 @@ Rules for combining probabilities, conditioning on evidence, and reversing condi
 ## Definition
 Let $p$ be a probability measure on sample space $cal(Omega)$, with events $cal(A)$ and $cal(B)$. A superscript $c$ denotes an event's complement.
 $$
-0 <= p(cal(A)) <= 1 \
-p(cal(Omega)) = 1 \
-p(cal(A)^c) = 1 - p(cal(A))
+0 &<= p(cal(A)) <= 1 \
+p(cal(Omega)) &= 1 \
+p(cal(A)^c) &= 1 - p(cal(A))
 $$
 
 ## Properties
@@ -59,9 +59,9 @@ Independence does not imply conditional independence, or the reverse. Disjointne
 ## Example
 Let $cal(A)$ mean a condition is present and $cal(B)$ mean a positive test. Suppose:
 $$
-p(cal(A)) = 0.01 \
-p(cal(B) | cal(A)) = 0.99 \
-p(cal(B) | cal(A)^c) = 0.05
+p(cal(A)) &= 0.01 \
+p(cal(B) | cal(A)) &= 0.99 \
+p(cal(B) | cal(A)^c) &= 0.05
 $$
 $$
 p(cal(A) | cal(B)) = frac(0.99 times 0.01, 0.99 times 0.01 + 0.05 times 0.99) = 1/6 approx 0.167
