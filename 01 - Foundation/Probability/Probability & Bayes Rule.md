@@ -10,8 +10,8 @@ Rules for combining probabilities, conditioning on evidence, and reversing condi
 ## Definition
 Let $p$ be a probability measure on sample space $cal(Omega)$, with events $cal(A)$ and $cal(B)$. A superscript $c$ denotes an event's complement.
 $$
-0 <= p(cal(A)) <= 1 quad
-p(cal(Omega)) = 1 quad
+0 <= p(cal(A)) <= 1 \
+p(cal(Omega)) = 1 \
 p(cal(A)^c) = 1 - p(cal(A))
 $$
 
@@ -42,13 +42,27 @@ $$
 The prior $p(cal(A))$ becomes the posterior $p(cal(A) | cal(B))$ after observing $cal(B)$. Reversing the condition requires the prior and normalization.
 
 ### Independence
-- Events are independent when $p(cal(A) inter cal(B)) = p(cal(A)) p(cal(B))$.
-- Given $p(cal(B)) > 0$, this is equivalent to $p(cal(A) | cal(B)) = p(cal(A))$.
-- Conditional independence given event $cal(C)$ means $p(cal(A) inter cal(B) | cal(C)) = p(cal(A) | cal(C)) p(cal(B) | cal(C))$, with $p(cal(C)) > 0$.
-- Independence does not imply conditional independence, or the reverse. Disjointness is not independence.
+Events are independent when:
+$$
+p(cal(A) inter cal(B)) = p(cal(A)) p(cal(B))
+$$
+Given $p(cal(B)) > 0$, this is equivalent to:
+$$
+p(cal(A) | cal(B)) = p(cal(A))
+$$
+Conditional independence given event $cal(C)$, with $p(cal(C)) > 0$, means:
+$$
+p(cal(A) inter cal(B) | cal(C)) = p(cal(A) | cal(C)) p(cal(B) | cal(C))
+$$
+Independence does not imply conditional independence, or the reverse. Disjointness is not independence.
 
 ## Example
-Let $cal(A)$ mean a condition is present and $cal(B)$ mean a positive test. Suppose $p(cal(A)) = 0.01$, $p(cal(B) | cal(A)) = 0.99$, and $p(cal(B) | cal(A)^c) = 0.05$.
+Let $cal(A)$ mean a condition is present and $cal(B)$ mean a positive test. Suppose:
+$$
+p(cal(A)) = 0.01 \
+p(cal(B) | cal(A)) = 0.99 \
+p(cal(B) | cal(A)^c) = 0.05
+$$
 $$
 p(cal(A) | cal(B)) = frac(0.99 times 0.01, 0.99 times 0.01 + 0.05 times 0.99) = 1/6 approx 0.167
 $$
