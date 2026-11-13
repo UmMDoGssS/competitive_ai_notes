@@ -70,4 +70,3 @@ Adding $1000$ to both logits gives the same probabilities. Subtracting their max
 
 # 03. References
 - [Goodfellow, Bengio, and Courville, *Deep Learning*, §§6.2.2.2–6.2.2.3](https://www.deeplearningbook.org/contents/mlp.html).
-- [[ReLU Family]] — SiLU uses the logistic sigmoid.

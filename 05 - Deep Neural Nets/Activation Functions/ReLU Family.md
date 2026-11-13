@@ -81,7 +81,7 @@ $$
 "SiLU"'(z) &= sigma(z) + z sigma(z)(1 - sigma(z))\
 $$
 Where:
-- $sigma$ is the logistic sigmoid. SiLU is also called Swish.
+- $sigma$ is the logistic [[Sigmoid & Softmax|sigmoid]]. SiLU is also called Swish.
 
 ### ELU
 $$
