@@ -60,8 +60,8 @@ $$
 ### Numerical stability
 Adding the same constant to every logit leaves softmax unchanged. Subtract the largest logit to avoid exponential overflow:
 $$
-m := max_(1 <= j <= k) z_j \
-p_i = frac(exp(z_i - m), sum_(j=1)^k exp(z_j - m))
+m &:= max_(1 <= j <= k) z_j \
+p_i &= frac(exp(z_i - m), sum_(j=1)^k exp(z_j - m))
 $$
 Small probabilities can still underflow. Floating-point outputs can reach zero or one, unlike the exact finite-logit values.
 
@@ -70,10 +70,10 @@ For training, use loss functions that accept logits directly. For log probabilit
 ## Example
 With two logits:
 $$
-z_1 := 0 \
-z_2 := log(3) \
-p_1 = frac(1, 1 + 3) = 1/4 \
-p_2 = frac(3, 1 + 3) = 3/4 = sigma(log(3))
+z_1 &:= 0 \
+z_2 &:= log(3) \
+p_1 &= frac(1, 1 + 3) = 1/4 \
+p_2 &= frac(3, 1 + 3) = 3/4 = sigma(log(3))
 $$
 Adding $1000$ to both logits gives the same probabilities. Subtracting their maximum keeps the exponentials safe to evaluate.
 
