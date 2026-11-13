@@ -22,10 +22,16 @@ Addition requires matching shapes. Elementwise multiplication differs from matri
 ## Properties
 
 ### Algebra and shape checks
-- Transpose reverses products: $(vb(A) vb(B))^T = vb(B)^T vb(A)^T$.
+Transpose reverses products:
+$$
+(vb(A) vb(B))^T = vb(B)^T vb(A)^T
+$$
 - Matrix multiplication is associative and distributive, but generally not commutative.
-- The identity matrix satisfies $vb(I) vb(x) = vb(x)$. An inverse exists only for a square, full-rank matrix.
+- The identity matrix leaves vectors unchanged. An inverse exists only for a square, full-rank matrix.
 - Solve $vb(A) vb(x) = vb(b)$ numerically instead of explicitly computing an inverse.
+$$
+vb(I) vb(x) = vb(x)
+$$
 
 For $n$ samples stored as rows, $vb(X) in RR^(n times d)$ and $vb(W) in RR^(m times d)$ give:
 $$
@@ -35,13 +41,13 @@ A linear layer adds the same bias vector $vb(b) in RR^m$ to every output row.
 
 ### Norms and projections
 $$
-norm(vb(x)) = sqrt(sum_(i=1)^d x_i^2) quad
-norm(vb(x))_1 := sum_(i=1)^d abs(x_i) quad
+norm(vb(x)) = sqrt(sum_(i=1)^d x_i^2) \
+norm(vb(x))_1 := sum_(i=1)^d abs(x_i) \
 norm(vb(A)) = sqrt(sum_(i=1)^m sum_(j=1)^d a_(i,j)^2)
 $$
 The defaults are the Euclidean vector norm and Frobenius matrix norm. For nonzero vectors:
 $$
-cos(theta) = frac(vb(x)^T vb(y), norm(vb(x)) norm(vb(y))) quad
+cos(theta) = frac(vb(x)^T vb(y), norm(vb(x)) norm(vb(y))) \
 vb(p) := frac(vb(y)^T vb(x), vb(y)^T vb(y)) vb(y)
 $$
 Here $theta$ is their angle, and $vb(p)$ projects $vb(x)$ onto the line through $vb(y)$. Orthogonal vectors have zero dot product.
@@ -49,14 +55,17 @@ Here $theta$ is their angle, and $vb(p)$ projects $vb(x)$ onto the line through 
 ### Span and rank
 - The span of a collection of vectors contains all their linear combinations.
 - Vectors are linearly independent if no vector is a linear combination of the others.
-- Rank is the number of independent columns, equal to the number of independent rows. Thus $op("rank")(vb(A)) <= min(m, d)$.
+- Rank is the number of independent columns, equal to the number of independent rows.
 - Full column rank means $vb(A) vb(x) = vb(0)$ has only the zero solution.
+$$
+op("rank")(vb(A)) <= min(m, d)
+$$
 
 ## Example
 $$
-vb(A) := mat(delim: "[", 1, 2; 3, 4) quad
-vb(x) := vec(delim: "[", 1, 2) quad
-vb(A) vb(x) = vec(delim: "[", 5, 11) quad
+vb(A) := mat(delim: "[", 1, 2; 3, 4) \
+vb(x) := vec(delim: "[", 1, 2) \
+vb(A) vb(x) = vec(delim: "[", 5, 11) \
 norm(vb(x)) = sqrt(5)
 $$
 
