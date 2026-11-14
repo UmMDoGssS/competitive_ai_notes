@@ -3,7 +3,7 @@ tags: [Theory]
 ---
 
 # 01. Overview
-Minima, convexity, and gradient updates used in model training. This note covers unconstrained optimization, not optimizer APIs.
+Minima and convexity used in model training. The theory behind how optimization works.
 
 # 02. Theory
 
@@ -46,19 +46,6 @@ $$
 Positive definite requires strict inequality for every nonzero $vb(v)$.
 At a stationary point, a positive definite Hessian gives a strict local minimum.
 
-### Gradient descent
-For learning rate $eta > 0$ and iteration index $k$:
-$$
-vb(Theta)_(k+1) <- vb(Theta)_k - eta grad cal(L)(vb(Theta)_k)
-$$
-The negative gradient is the steepest local descent direction under the Euclidean norm. A finite step can still increase the loss.
-
-If the gradient is globally Lipschitz with constant $beta > 0$:
-$$
-norm(grad cal(L)(vb(x)) - grad cal(L)(vb(y))) <= beta norm(vb(x)-vb(y))
-$$
-Then $0 < eta < 2/beta$ guarantees a loss decrease at nonstationary points for full-gradient updates. This does not guarantee a global minimum.
-
 ### Stochastic gradients
 For per-example losses $cal(L)_i$ and a uniformly sampled batch $cal(B) subset.eq {1, dots, n}$ of fixed positive size:
 $$
@@ -67,23 +54,6 @@ vb(g) &:= 1/abs(cal(B)) sum_(i in cal(B)) grad cal(L)_i \
 EE[vb(g)] &= grad cal(L)
 $$
 The expectation holds at fixed parameters. A batch update can increase the full loss, even when its gradient estimate is unbiased.
-
-## Example
-Start at $w := 1$ with loss:
-$$
-cal(L)(w) := w^2
-$$
-With $eta := 0.25$:
-$$
-w &<- 0.5 \
-cal(L)(0.5) &= 0.25
-$$
-With $eta := 1.5$, the same starting point gives:
-$$
-w &<- -2 \
-cal(L)(-2) &= 4
-$$
-The gradient is correct in both cases.
 
 # 03. References
 - [[Derivatives & Gradients]]
