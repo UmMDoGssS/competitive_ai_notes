@@ -33,10 +33,11 @@ Ordinary least squares learns $vb(w)$ and $b$ by minimizing this mean squared er
 For binary targets $y_i in {0, 1}$:
 
 $$
-vb(p)_i := "Sigmoid"(z_i) = 1 / (1 + exp(-z_i)) \
+vb(p)_i := sigma(z_i) = 1 / (1 + exp(-z_i)) \
 cal(L)_"logistic" := -1/n sum_(i=1)^n [y_i log(vb(p)_i) + (1 - y_i) log(1 - vb(p)_i)]
 $$
 
+Where $sigma$ is the [[Sigmoid & Softmax|sigmoid]] function.
 Here, $vb(p)_i$ models the probability of class 1. Training minimizes binary cross-entropy. Thresholding at 0.5 produces a linear decision boundary.
 Scikit-learn adds L2 regularization by default. With the default solver, multiclass problems use softmax instead of binary sigmoid.
 

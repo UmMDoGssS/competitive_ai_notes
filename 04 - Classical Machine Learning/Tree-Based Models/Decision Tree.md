@@ -12,17 +12,17 @@ A **decision tree** routes samples through feature-threshold tests. Each leaf st
 
 At a node, let $cal(D)$ contain $n$ samples, each with feature vector $vb(x) in RR^d$. A split sends samples with $vb(x)_j <= t$ left and the rest right. Here, $j$ indexes a scalar feature component, and $t$ is a threshold.
 
-For class $c$, $vb(p)_c$ is the fraction of samples in the node belonging to that class. Common classification impurities are Gini impurity and entropy:
+For class $c$, $vb(p)_c$ is the fraction of samples in the node belonging to that class. Common classification impurities are Gini impurity and [[Entropy & KL Divergence|entropy]]:
 
 $$
-g(cal(D)) := 1 - sum_c vb(p)_c^2 \
-H(vb(p)) := -sum_c vb(p)_c log(vb(p)_c)
+"Gini"(cal(D)) &:= 1 - sum_c vb(p)_c^2 \
+H(vb(p)) &:= -sum_c vb(p)_c log(vb(p)_c)
 $$
 
 For entropy, define a zero-probability term as zero. Let the child datasets be $cal(D)_"left"$ and $cal(D)_"right"$, with counts $n_"left"$ and $n_"right"$. The local Gini reduction is:
 
 $$
-delta := g(cal(D)) - n_"left"/n g(cal(D)_"left") - n_"right"/n g(cal(D)_"right")
+delta := "Gini"(cal(D)) - n_"left"/n "Gini"(cal(D)_"left") - n_"right"/n "Gini"(cal(D)_"right")
 $$
 
 At each node, the tree selects the largest reduction among considered valid splits. It repeats this process until stopping constraints apply or no valid split remains. This greedy choice does not guarantee the globally best tree. Entropy can replace Gini impurity.
