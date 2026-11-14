@@ -41,10 +41,10 @@ EE[log(x)] <= log(EE[x])
 $$
 
 ### Log-sum-exp
-For finite logits $vb(z) in RR^d$, with $d >= 1$:
+For finite logits $vb(z) in RR^d$, with $d >= 1$, let $i$ index scalar logit components:
 $$
-m &:= max_i z_i \
-s(vb(z)) &:= log(sum_(i=1)^d exp(z_i)) = m + log(sum_(i=1)^d exp(z_i-m))
+m &:= max_i vb(z)_i \
+s(vb(z)) &:= log(sum_(i=1)^d exp(vb(z)_i)) = m + log(sum_(i=1)^d exp(vb(z)_i-m))
 $$
 Subtracting the maximum prevents overflow in the exponentials. Useful bounds are:
 $$

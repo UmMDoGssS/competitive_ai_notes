@@ -44,23 +44,24 @@ Nesterov momentum adds a look-ahead correction to the update direction.
 
 #### Adam
 Adam combines moving averages of gradients and squared gradients with coordinate-wise scaling.
-Initialize both moment buffers to zero. Let $theta_(t,j)$ and $g_(t,j)$ be coordinate $j$ of the parameters and gradient at update $t$.
+Let $vb(m)_t$ and $vb(v)_t$ be flattened first- and second-moment buffers. Initialize both buffers to zero.
+Here $t$ selects the update, and $j$ selects a scalar parameter, gradient, or moment coordinate.
 For $0 <= beta_1, beta_2 < 1$ and $epsilon > 0$:
 $$
-m_(t,j) &<- beta_1 m_(t-1,j) + (1-beta_1) g_(t,j) \
-v_(t,j) &<- beta_2 v_(t-1,j) + (1-beta_2) g_(t,j)^2 \
-hat(m)_(t,j) &:= m_(t,j)/(1-beta_1^t) \
-hat(v)_(t,j) &:= v_(t,j)/(1-beta_2^t) \
-theta_(t,j) &<- theta_(t-1,j) - eta_t frac(hat(m)_(t,j), sqrt(hat(v)_(t,j)) + epsilon)
+vb(m)_(t,j) &<- beta_1 vb(m)_(t-1,j) + (1-beta_1) vb(g)_(t,j) \
+vb(v)_(t,j) &<- beta_2 vb(v)_(t-1,j) + (1-beta_2) vb(g)_(t,j)^2 \
+hat(vb(m))_(t,j) &:= vb(m)_(t,j)/(1-beta_1^t) \
+hat(vb(v))_(t,j) &:= vb(v)_(t,j)/(1-beta_2^t) \
+vb(Theta)_(t,j) &<- vb(Theta)_(t-1,j) - eta_t frac(hat(vb(m))_(t,j), sqrt(hat(vb(v))_(t,j)) + epsilon)
 $$
 These equations omit weight decay and AMSGrad. The square, square root, and division act per coordinate.
 
 #### AdamW
 AdamW decouples weight decay from Adam's moment estimates. For $lambda >= 0$, replace Adam's parameter update with:
 $$
-theta_(t,j) <- (1-eta_t lambda) theta_(t-1,j) - eta_t frac(hat(m)_(t,j), sqrt(hat(v)_(t,j)) + epsilon)
+vb(Theta)_(t,j) <- (1-eta_t lambda) vb(Theta)_(t-1,j) - eta_t frac(hat(vb(m))_(t,j), sqrt(hat(vb(v))_(t,j)) + epsilon)
 $$
-With ordinary Adam's coupled L2 penalty, $lambda theta_(t-1,j)$ enters the gradient and therefore the moments. These are different regularizers.
+With ordinary Adam's coupled L2 penalty, $lambda vb(Theta)_(t-1,j)$ enters the gradient and therefore the moments. These are different regularizers.
 
 ### Learning-rate scheduling
 In this section, let $t >= 0$ count completed schedule intervals and $eta_0 > 0$ be the base rate.

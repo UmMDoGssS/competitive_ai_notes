@@ -20,13 +20,15 @@ sigma(0) = 1/2
 $$
 
 ### Softmax
-Let $vb(z) in RR^k$ be a column vector of finite logits, or unnormalized scores, for $k >= 2$ classes. For $i = 1, dots, k$:
+Let $vb(z) in RR^k$ be a column vector of finite logits, or unnormalized scores, for $k >= 2$ classes.
+Define the probability vector $vb(p) in RR^k$. For class index $i = 1, dots, k$:
 $$
-p_i := "Softmax"(vb(z))_i = frac(exp(z_i), sum_(j=1)^k exp(z_j))
+vb(p) &:= "Softmax"(vb(z)) \
+vb(p)_i &= frac(exp(vb(z)_i), sum_(j=1)^k exp(vb(z)_j))
 $$
-Each $p_i$ lies in $(0, 1)$.
+Each $vb(p)_i$ lies in $(0, 1)$.
 $$
-sum_(i=1)^k p_i = 1
+sum_(i=1)^k vb(p)_i = 1
 $$
 Normalize over classes for one example, not across examples.
 
@@ -44,9 +46,9 @@ dv(sigma(z), z) = sigma(z)(1 - sigma(z))
 $$
 The derivative is at most $1/4$ and approaches zero in both tails. For softmax, where $j$ also indexes classes:
 $$
-pdv(p_i, z_j) = cases(
-    p_i (1 - p_i) & "if" i = j,
-    -p_i p_j & "if" i != j,
+pdv(vb(p)_i, vb(z)_j) = cases(
+    vb(p)_i (1 - vb(p)_i) & "if" i = j,
+    -vb(p)_i vb(p)_j & "if" i != j,
 )
 $$
 Small activation derivatives do not imply small gradients for every composed loss.
@@ -54,14 +56,14 @@ Small activation derivatives do not imply small gradients for every composed los
 ### Two-class equivalence
 For two logits, the second class probability is:
 $$
-p_2 = frac(exp(z_2), exp(z_1) + exp(z_2)) = sigma(z_2 - z_1)
+vb(p)_2 = frac(exp(vb(z)_2), exp(vb(z)_1) + exp(vb(z)_2)) = sigma(vb(z)_2 - vb(z)_1)
 $$
 
 ### Numerical stability
 Adding the same constant to every logit leaves softmax unchanged. Subtract the largest logit to avoid exponential overflow:
 $$
-m &:= max_(1 <= j <= k) z_j \
-p_i &= frac(exp(z_i - m), sum_(j=1)^k exp(z_j - m))
+m &:= max_(1 <= j <= k) vb(z)_j \
+vb(p)_i &= frac(exp(vb(z)_i - m), sum_(j=1)^k exp(vb(z)_j - m))
 $$
 Small probabilities can still underflow. Floating-point outputs can reach zero or one, unlike the exact finite-logit values.
 
@@ -70,10 +72,10 @@ For training, use loss functions that accept logits directly. For log probabilit
 ## Example
 With two logits:
 $$
-z_1 &:= 0 \
-z_2 &:= log(3) \
-p_1 &= frac(1, 1 + 3) = 1/4 \
-p_2 &= frac(3, 1 + 3) = 3/4 = sigma(log(3))
+vb(z)_1 &:= 0 \
+vb(z)_2 &:= log(3) \
+vb(p)_1 &= frac(1, 1 + 3) = 1/4 \
+vb(p)_2 &= frac(3, 1 + 3) = 3/4 = sigma(log(3))
 $$
 Adding $1000$ to both logits gives the same probabilities. Subtracting their maximum keeps the exponentials safe to evaluate.
 

@@ -9,18 +9,19 @@ Derivative rules, shapes, and local approximations used in backpropagation and o
 
 ## Definition
 Let $vb(x) in RR^d$, $f: RR^d -> RR$, and $g: RR^d -> RR^m$. Assume differentiability where derivatives are used.
+In the Jacobian, $i$ indexes output components and $j$ indexes input coordinates. In the Hessian, both indices select input coordinates.
 
 **Gradient** ($d times 1$):
 $$
-grad f(vb(x)) := vec(delim: "[", pdv(f, x_1), dots, pdv(f, x_d))
+grad f(vb(x)) := vec(delim: "[", pdv(f, vb(x)_1), dots, pdv(f, vb(x)_d))
 $$
 **Jacobian** ($m times d$):
 $$
-vb(J)_(i,j) := pdv(g(vb(x))_i, x_j)
+vb(J)_(i,j) := pdv(g(vb(x))_i, vb(x)_j)
 $$
 **Hessian** ($d times d$):
 $$
-vb(H)_(i,j) := pdv(pdv(f, x_i), x_j)
+vb(H)_(i,j) := pdv(pdv(f, vb(x)_i), vb(x)_j)
 $$
 
 A partial derivative varies one coordinate while holding the others fixed. A gradient collects all partial derivatives of a scalar function.

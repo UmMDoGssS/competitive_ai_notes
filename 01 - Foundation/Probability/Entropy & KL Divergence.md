@@ -9,29 +9,30 @@ Discrete uncertainty, cross-entropy, and Kullback–Leibler (KL) divergence. The
 
 ## Definition
 Let $vb(p), vb(q) in RR^c$ describe distributions over the same $c$ outcomes. Their entries are nonnegative and each vector sums to one.
+Here $i$ indexes outcomes.
 Use natural logarithms, so units are nats. Base-two logarithms give bits.
 
-**Self-information:** surprise of outcome $i$, for $p_i > 0$.
+**Self-information:** surprise of outcome $i$, for $vb(p)_i > 0$.
 $$
-s(i) := -log(p_i)
+s(i) := -log(vb(p)_i)
 $$
 
 **Shannon entropy:** expected self-information under $vb(p)$.
 $$
-H(vb(p)) := -sum_(i=1)^c p_i log(p_i)
+H(vb(p)) := -sum_(i=1)^c vb(p)_i log(vb(p)_i)
 $$
 
 **Cross-entropy:** expected surprise when $vb(q)$ describes data from $vb(p)$.
 $$
-H(vb(p),vb(q)) := -sum_(i=1)^c p_i log(q_i)
+H(vb(p),vb(q)) := -sum_(i=1)^c vb(p)_i log(vb(q)_i)
 $$
 
 **KL divergence:** excess expected surprise from using $vb(q)$.
 $$
-"KL"(vb(p),vb(q)) := sum_(i=1)^c p_i log(p_i/q_i)
+"KL"(vb(p),vb(q)) := sum_(i=1)^c vb(p)_i log(vb(p)_i/vb(q)_i)
 $$
 
-Terms with $p_i = 0$ contribute zero, including $0 log(0)$. If $p_i > 0$ but $q_i = 0$, cross-entropy and KL divergence are infinite.
+Terms with $vb(p)_i = 0$ contribute zero, including $0 log(0)$. If $vb(p)_i > 0$ but $vb(q)_i = 0$, cross-entropy and KL divergence are infinite.
 
 ## Properties
 $$
@@ -48,15 +49,17 @@ $$
 ### Classification connection
 For a one-hot target $vb(p)$ with true class $y$:
 $$
-H(vb(p),vb(q)) = -log(q_y)
+H(vb(p),vb(q)) = -log(vb(q)_y)
 $$
 For binary targets $y in {0,1}$ and predicted probability $q in (0,1)$ of class one:
 $$
 cal(L)(y,q) := -y log(q) - (1-y) log(1-q)
 $$
-For sample index $i$, let $q_(i,j)$ be its predicted probability of class $j$, and $y_i$ its true class. Mean multiclass cross-entropy is:
+Let $vb(Q) in RR^(n times c)$ hold predictions for $n$ samples, with samples as rows and classes as columns.
+The entry $vb(Q)_(i,j)$ is sample $i$'s predicted probability of class $j$, and $y_i$ is its true class.
+Mean multiclass cross-entropy is:
 $$
-cal(L) := -1/n sum_(i=1)^n log(q_(i,y_i))
+cal(L) := -1/n sum_(i=1)^n log(vb(Q)_(i,y_i))
 $$
 With conditionally independent labels, the summed loss is the negative conditional log-likelihood. Averaging only rescales it.
 
