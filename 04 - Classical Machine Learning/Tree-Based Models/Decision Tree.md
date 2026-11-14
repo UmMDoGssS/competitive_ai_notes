@@ -12,7 +12,7 @@ A **decision tree** routes samples through feature-threshold tests. Each leaf st
 
 At a node, let $cal(D)$ contain $n$ samples, each with feature vector $vb(x) in RR^d$. A split sends samples with $vb(x)_j <= t$ left and the rest right. Here, $j$ indexes a scalar feature component, and $t$ is a threshold.
 
-Let $vb(p)$ collect class fractions in the node, with scalar entry $vb(p)_c$ for class $c$. Common classification impurities are Gini impurity and entropy:
+For class $c$, $vb(p)_c$ is the fraction of samples in the node belonging to that class. Common classification impurities are Gini impurity and entropy:
 
 $$
 g(cal(D)) := 1 - sum_c vb(p)_c^2 \

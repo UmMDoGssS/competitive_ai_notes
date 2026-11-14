@@ -55,8 +55,8 @@ For binary targets $y in {0,1}$ and predicted probability $q in (0,1)$ of class 
 $$
 cal(L)(y,q) := -y log(q) - (1-y) log(1-q)
 $$
-Let $vb(Q) in RR^(n times c)$ hold predictions for $n$ samples, with samples as rows and classes as columns.
-The entry $vb(Q)_(i,j)$ is sample $i$'s predicted probability of class $j$, and $y_i$ is its true class.
+For sample $i = 1,dots,n$ and class $j = 1,dots,c$, let $vb(Q)_(i,j)$ be the predicted class probability.
+Samples index rows and classes index columns. Let $y_i$ be sample $i$'s true class.
 Mean multiclass cross-entropy is:
 $$
 cal(L) := -1/n sum_(i=1)^n log(vb(Q)_(i,y_i))

@@ -64,11 +64,11 @@ Where:
 The derivative holds the sampled slope fixed. At zero, RReLU is not differentiable unless $alpha = 1$.
 
 ### GELU
-Let $c$ and $p$ be the standard normal cumulative distribution function and probability density function.
+Let $c$ and $P$ be the standard normal cumulative distribution function and probability density function.
 $$
 "GELU"(z) &:= z c(z)\
-"GELU"'(z) &= c(z) + z p(z)\
-p(z) &:= frac(1, sqrt(2 pi)) exp(-z^2 / 2)
+"GELU"'(z) &= c(z) + z P(z)\
+P(z) &:= frac(1, sqrt(2 pi)) exp(-z^2 / 2)
 $$
 The tanh approximation is:
 $$

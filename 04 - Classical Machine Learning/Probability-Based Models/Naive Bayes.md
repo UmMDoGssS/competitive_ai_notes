@@ -10,27 +10,26 @@ tags: [Method]
 
 ## Formula
 
-Let $vb(x) in RR^d$ be a feature vector, $c$ a class label, and $vb(x)_j$ scalar feature $j$. For continuous features, $p$ denotes feature densities and $P$ denotes class probabilities. Bayes' rule gives:
+Let $vb(x) in RR^d$ be a feature vector, $c$ a class label, and $vb(x)_j$ scalar feature $j$. Bayes' rule gives:
 
 $$
-P(y = c | vb(x)) = (P(y = c) p(vb(x) | y = c)) / p(vb(x))
+P(y = c | vb(x)) = (P(y = c) P(vb(x) | y = c)) / P(vb(x))
 $$
 
 The naive assumption is joint feature independence **conditional on the class**:
 
 $$
-p(vb(x) | y = c) = product_(j=1)^d p(vb(x)_j | y = c)
+P(vb(x) | y = c) = product_(j=1)^d P(vb(x)_j | y = c)
 $$
 
 This does not require unconditional independence. Compute log scores to avoid multiplying many small likelihoods:
 
 $$
-s_c(vb(x)) := log(P(y = c)) + sum_(j=1)^d log(p(vb(x)_j | y = c)) \
+s_c(vb(x)) := log(P(y = c)) + sum_(j=1)^d log(P(vb(x)_j | y = c)) \
 hat(y) := op("argmax")_c s_c(vb(x))
 $$
 
 The denominator is shared across classes and does not affect this choice. The estimator determines the feature likelihood model.
-For discrete features, use $P$ instead of $p$ for feature likelihoods and the evidence in these formulas.
 
 # 03. Practical
 

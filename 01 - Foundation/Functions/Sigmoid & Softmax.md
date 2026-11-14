@@ -21,10 +21,9 @@ $$
 
 ### Softmax
 Let $vb(z) in RR^k$ be a column vector of finite logits, or unnormalized scores, for $k >= 2$ classes.
-Define the probability vector $vb(p) in RR^k$. For class index $i = 1, dots, k$:
+For class index $i = 1, dots, k$:
 $$
-vb(p) &:= "Softmax"(vb(z)) \
-vb(p)_i &= frac(exp(vb(z)_i), sum_(j=1)^k exp(vb(z)_j))
+vb(p)_i := "Softmax"(vb(z))_i = frac(exp(vb(z)_i), sum_(j=1)^k exp(vb(z)_j))
 $$
 Each $vb(p)_i$ lies in $(0, 1)$.
 $$

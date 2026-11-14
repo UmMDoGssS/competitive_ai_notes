@@ -8,7 +8,7 @@ Probability distributions and summary statistics used to describe data, noise, a
 # 02. Theory
 
 ## Definition
-Let $x$ and $y$ be scalar random variables, with possible values $t$ and $u$. Use $P(t)$ as shorthand for $P(x=t)$ in the discrete case. For a continuous variable with a density, write that density as $p(t)$.
+Let $x$ and $y$ be scalar random variables, with possible values $t$ and $u$.
 
 **Discrete: probability mass function (PMF)**
 $$
@@ -19,9 +19,9 @@ $$
 
 **Continuous: probability density function (PDF)**
 $$
-p(t) &>= 0 \
-integral_(-infinity)^infinity p(t) dif t &= 1 \
-EE[g(x)] &:= integral_(-infinity)^infinity g(t) p(t) dif t
+P(t) &>= 0 \
+integral_(-infinity)^infinity P(t) dif t &= 1 \
+EE[g(x)] &:= integral_(-infinity)^infinity g(t) P(t) dif t
 $$
 A density can exceed one. For a variable with a density, $P(x=t) = 0$ and interval probabilities are integrals.
 
@@ -31,7 +31,7 @@ f(t) := P(x <= t)
 $$
 For a variable with a density:
 $$
-f(t) = integral_(-infinity)^t p(u) dif u
+f(t) = integral_(-infinity)^t P(u) dif u
 $$
 
 ## Properties
@@ -89,14 +89,14 @@ $$
 
 **Uniform** on $[a,b]$:
 $$
-p(t) &= 1/(b-a) \
+P(t) &= 1/(b-a) \
 EE[x] &= (a+b)/2 \
 "Var"(x) &= (b-a)^2/12
 $$
 
 **Gaussian**, with $t in RR$:
 $$
-p(t) &= frac(1,sqrt(2 pi) sigma) exp(-frac((t-mu)^2,2 sigma^2)) \
+P(t) &= frac(1,sqrt(2 pi) sigma) exp(-frac((t-mu)^2,2 sigma^2)) \
 EE[x] &= mu \
 "Var"(x) &= sigma^2
 $$

@@ -26,8 +26,8 @@ Here, $j$ indexes scalar feature components. These are Euclidean and Manhattan d
 For a query $vb(x)$, let $cal(N)$ contain the indices of its $k$ nearest training samples. With nonnegative weights $a_i$ and a positive total weight, the class vote fraction is:
 
 $$
-p_c &:= (sum_(i in cal(N), y_i = c) a_i) / (sum_(i in cal(N)) a_i) \
-hat(y) &:= op("argmax")_c p_c
+vb(p)_c &:= (sum_(i in cal(N), y_i = c) a_i) / (sum_(i in cal(N)) a_i) \
+hat(y) &:= op("argmax")_c vb(p)_c
 $$
 
 `weights="uniform"` gives each neighbor equal weight. `weights="distance"` uses inverse distance. If selected neighbors include exact matches, scikit-learn gives weight only to those matches.
