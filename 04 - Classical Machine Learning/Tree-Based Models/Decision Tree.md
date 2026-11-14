@@ -10,13 +10,13 @@ A **decision tree** routes samples through feature-threshold tests. Each leaf st
 
 ## Formula
 
-At a node, let $cal(D)$ contain $n$ samples. A split sends samples with feature $x_j <= t$ left and the rest right. Here, $j$ indexes a feature, and $t$ is a threshold.
+At a node, let $cal(D)$ contain $n$ samples, each with feature vector $vb(x) in RR^d$. A split sends samples with $vb(x)_j <= t$ left and the rest right. Here, $j$ indexes a scalar feature component, and $t$ is a threshold.
 
-Let $p_c$ be the fraction of class $c$ in the node, and let $vb(p)$ collect these fractions. Common classification impurities are Gini impurity and entropy:
+Let $vb(p)$ collect class fractions in the node, with scalar entry $vb(p)_c$ for class $c$. Common classification impurities are Gini impurity and entropy:
 
 $$
-g(cal(D)) := 1 - sum_c p_c^2 \
-H(vb(p)) := -sum_c p_c log(p_c)
+g(cal(D)) := 1 - sum_c vb(p)_c^2 \
+H(vb(p)) := -sum_c vb(p)_c log(vb(p)_c)
 $$
 
 For entropy, define a zero-probability term as zero. Let the child datasets be $cal(D)_"left"$ and $cal(D)_"right"$, with counts $n_"left"$ and $n_"right"$. The local Gini reduction is:

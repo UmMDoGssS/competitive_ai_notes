@@ -18,7 +18,7 @@ Two common distances between $vb(x), vb(z) in RR^d$ are:
 
 $$
 delta_2(vb(x), vb(z)) &:= norm(vb(x) - vb(z)) \
-delta_1(vb(x), vb(z)) &:= sum_(j=1)^d abs(x_j - z_j)
+delta_1(vb(x), vb(z)) &:= sum_(j=1)^d abs(vb(x)_j - vb(z)_j)
 $$
 
 Here, $j$ indexes scalar feature components. These are Euclidean and Manhattan distance, respectively.

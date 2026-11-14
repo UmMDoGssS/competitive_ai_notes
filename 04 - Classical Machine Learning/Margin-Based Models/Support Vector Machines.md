@@ -65,23 +65,23 @@ The **kernel trick** evaluates this product without constructing $phi(vb(x))$. T
 
 RBF means **radial basis function**. For RBF, larger $gamma$ makes similarity decay faster, allowing more local variation. Smaller $gamma$ gives broader influence. For polynomial kernels, `degree` sets $r$, and `coef0` sets $a$. Standard valid choices use $gamma > 0$, $a >= 0$, and positive integer $r$.
 
-A valid kernel produces a symmetric positive-semidefinite Gram matrix $vb(K) in RR^(n times n)$, with entries $k_(i,j) := k(vb(x)_i, vb(x)_j)$. An arbitrary similarity or raw distance is not necessarily a valid kernel. Storing the full matrix takes quadratic memory, but solvers can cache kernel entries instead.
+A valid kernel produces a symmetric positive-semidefinite Gram matrix $vb(K) in RR^(n times n)$. Its scalar entry $vb(K)_(i,j) := k(vb(x)_i, vb(x)_j)$ compares training samples $i$ and $j$. An arbitrary similarity or raw distance is not necessarily a valid kernel. Storing the full matrix takes quadratic memory, but solvers can cache kernel entries instead.
 
 For nonlinear SVMs, the objective and margin use weights and the induced norm in feature space, not the original input space.
 
 ### Dual and prediction
 
-Let $vb(alpha) in RR^n$ contain the dual coefficients. The solver maximizes:
+Let $vb(alpha) in RR^n$ contain the dual coefficients. Indices $i$ and $j$ select scalar coefficients for training samples. The solver maximizes:
 
 $$
-q(vb(alpha)) := sum_(i=1)^n alpha_i - 1/2 sum_(i=1)^n sum_(j=1)^n alpha_i alpha_j y_i y_j k(vb(x)_i, vb(x)_j) \
-0 <= alpha_i <= C, quad sum_(i=1)^n alpha_i y_i = 0
+q(vb(alpha)) := sum_(i=1)^n vb(alpha)_i - 1/2 sum_(i=1)^n sum_(j=1)^n vb(alpha)_i vb(alpha)_j y_i y_j k(vb(x)_i, vb(x)_j) \
+0 <= vb(alpha)_i <= C, quad sum_(i=1)^n vb(alpha)_i y_i = 0
 $$
 
-The support-vector index set is $cal(S) := {i : alpha_i > 0}$. Prediction uses:
+The support-vector index set is $cal(S) := {i : vb(alpha)_i > 0}$. Prediction uses:
 
 $$
-f(vb(x)) = sum_(i in cal(S)) alpha_i y_i k(vb(x)_i, vb(x)) + b
+f(vb(x)) = sum_(i in cal(S)) vb(alpha)_i y_i k(vb(x)_i, vb(x)) + b
 $$
 
 Predict by the score's sign, with a fixed tie rule at zero. Support vectors can lie on the margin, inside it, or on the wrong side of the boundary. Only they contribute directly to this prediction sum.
@@ -94,7 +94,7 @@ For fixed preprocessing, kernel, and `C`, a binary kernel SVM follows this proce
 2. Compute the required kernel entries between training samples.
 3. Solve the constrained dual problem for $vb(alpha)$.
 4. Retain samples with nonzero coefficients as support vectors.
-5. Recover $b$ from a free support vector, where $0 < alpha_i < C$ and $f(vb(x)_i) = y_i$. If none exists, the solver uses valid intercept bounds.
+5. Recover $b$ from a free support vector, where $0 < vb(alpha)_i < C$ and $f(vb(x)_i) = y_i$. If none exists, the solver uses valid intercept bounds.
 6. For each new sample, compute kernels against support vectors and evaluate the prediction sum.
 
 Scikit-learn handles label encoding and optimization internally. In a binary `SVC`, a positive decision score corresponds to `classes_[1]`.
@@ -159,7 +159,7 @@ print("Test accuracy:", accuracy_score(y_test, y_pred))
 print("Support vectors per class:", clf.named_steps["svc"].n_support_)
 ```
 
-Cross-validation fits a separate scaler within each training fold. The final refit learns scaling from the full training split only. `support_vectors_` contains vectors in those scaled coordinates. For binary `SVC`, `dual_coef_` stores the signed products $alpha_i y_i$.
+Cross-validation fits a separate scaler within each training fold. The final refit learns scaling from the full training split only. `support_vectors_` contains vectors in those scaled coordinates. For binary `SVC`, `dual_coef_` stores the signed products $vb(alpha)_i y_i$.
 
 `decision_function` returns scores, not probabilities. `probability=True` enables extra calibration during fitting, which costs more time. Its probability-based labels can disagree with `predict`.
 
