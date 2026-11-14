@@ -47,21 +47,9 @@ tags: [Technique]
 
 <!-- Show the smallest useful code snippet, diagram, or worked example in the surrounding workflow. Include the expected behavior. -->
 
-# 04. Verification
+## Verification
 
 <!-- Explain how to confirm correct integration and assess whether the technique helps using the applicable subsections below. -->
-
-## Sanity Checks
-
-<!-- Give a small check that confirms the technique is wired correctly. State the expected observation. -->
-
-## Failure Modes
-
-<!-- Pair each common symptom with the first thing to check. Include important boundary cases. -->
-
-## Evaluation
-
-<!-- Specify the baseline, comparison conditions, and metrics or resource costs that show whether the intervention helps. -->
 
 # 05. References
 

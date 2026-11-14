@@ -24,12 +24,6 @@ tags: [Technique]
 
 ## Example
 
-# 04. Verification
+## Verification
 
-## Sanity Checks
-
-## Failure Modes
-
-## Evaluation
-
-# 05. References
+# 04. References
