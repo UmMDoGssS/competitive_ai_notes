@@ -8,13 +8,13 @@ Probability distributions and summary statistics used to describe data, noise, a
 # 02. Theory
 
 ## Definition
-Let $x$ and $y$ be scalar random variables, with possible values $t$ and $u$. Here $p(t)$ denotes a probability mass or density.
+Let $x$ and $y$ be scalar random variables, with possible values $t$ and $u$. Use $P(t)$ as shorthand for $P(x=t)$ in the discrete case. For a continuous variable with a density, write that density as $p(t)$.
 
 **Discrete: probability mass function (PMF)**
 $$
-p(t) &= p(x=t) \
-sum_t p(t) &= 1 \
-EE[g(x)] &:= sum_t g(t) p(t)
+P(t) &= P(x=t) \
+sum_t P(t) &= 1 \
+EE[g(x)] &:= sum_t g(t) P(t)
 $$
 
 **Continuous: probability density function (PDF)**
@@ -23,11 +23,11 @@ p(t) &>= 0 \
 integral_(-infinity)^infinity p(t) dif t &= 1 \
 EE[g(x)] &:= integral_(-infinity)^infinity g(t) p(t) dif t
 $$
-A density can exceed one. For a variable with a density, $p(x=t) = 0$ and interval probabilities are integrals.
+A density can exceed one. For a variable with a density, $P(x=t) = 0$ and interval probabilities are integrals.
 
 **Cumulative distribution function (CDF)**
 $$
-f(t) := p(x <= t)
+f(t) := P(x <= t)
 $$
 For a variable with a density:
 $$
@@ -67,22 +67,22 @@ The mass or density is zero outside the stated support. Let $0 < theta < 1$, $a 
 
 **Bernoulli**
 $$
-p(1) &= theta \
-p(0) &= 1-theta \
+P(1) &= theta \
+P(0) &= 1-theta \
 EE[x] &= theta \
 "Var"(x) &= theta(1-theta)
 $$
 
 **Categorical**, with $j=1,dots,k$ and $pi_j >= 0$:
 $$
-p(j) &= pi_j \
+P(j) &= pi_j \
 sum_(j=1)^k pi_j &= 1
 $$
 The mean and variance depend on label encoding.
 
 **Binomial:** $n$ independent Bernoulli trials, with $t=0,dots,n$.
 $$
-p(t) &= binom(n,t) theta^t (1-theta)^(n-t) \
+P(t) &= binom(n,t) theta^t (1-theta)^(n-t) \
 EE[x] &= n theta \
 "Var"(x) &= n theta(1-theta)
 $$
