@@ -1,13 +1,14 @@
 ---
-tags: [Method]
+tags: [Theory]
 ---
 
 # 01. Overview
 Optimizers update model parameters from gradients. Learning-rate schedules control the update scale during training.
+See [[05 - Deep Neural Nets/Loss & Optimizers/Optimizers|Optimizers — practical guide]] for PyTorch examples and settings.
 
 # 02. Theory
 
-## Foundation
+## Definition
 See [[Optimization Basics]] for minima and stochastic gradients, and [[Derivatives & Gradients]] for gradient computation.
 View parameters $vb(Theta)$ and gradient buffers as flattened arrays. Let $cal(L)_i$ be example $i$'s loss among $n$ training examples.
 At update $t >= 1$, use a nonempty batch $cal(B)_t subset.eq {1, dots, n}$:
@@ -15,36 +16,36 @@ $$
 cal(L)(vb(Theta)) &:= 1/n sum_(i=1)^n cal(L)_i(vb(Theta)) \
 vb(g)_t &:= 1/abs(cal(B)_t) sum_(i in cal(B)_t) grad cal(L)_i(vb(Theta)_(t-1))
 $$
-Here $eta_t > 0$ is the learning rate. Use a mean loss, so gradient scale does not grow directly with batch size.
+Here $eta_t >= 0$ is the learning rate. A zero rate pauses parameter updates.
 
-## Formula
-
-### Gradient descent, SGD, and mini-batch SGD
+### Gradient optimizers
+#### Gradient descent, SGD, and mini-batch SGD
 All three use the same update:
 $$
 vb(Theta)_t <- vb(Theta)_(t-1) - eta_t vb(g)_t
 $$
 
-| Method                            | Examples per update           | Main trade-off                                            |
-| --------------------------------- | ----------------------------- | --------------------------------------------------------- |
-| Full-batch gradient descent       | All $n$                       | Exact empirical gradient, but a full data pass per update |
-| Stochastic gradient descent (SGD) | One                           | Cheap, noisy updates                                      |
-| Mini-batch SGD                    | More than one, fewer than $n$ | Efficient parallel computation with gradient noise        |
+| Method                            | Examples per update           |
+| --------------------------------- | ----------------------------- |
+| Full-batch gradient descent       | All $n$                       |
+| Stochastic gradient descent (SGD) | One                           |
+| Mini-batch SGD                    | More than one, fewer than $n$ |
 
-In practice, “SGD” often includes mini-batches. PyTorch's `SGD` supports all three. The data loader determines the batch size.
+“SGD” often includes mini-batches.
 
-### Momentum
+#### Momentum
 Start with a zero buffer. For $0 <= mu < 1$:
 $$
 vb(u)_t &<- mu vb(u)_(t-1) + vb(g)_t \
 vb(Theta)_t &<- vb(Theta)_(t-1) - eta_t vb(u)_t
 $$
-Momentum retains previous gradient directions. These equations match PyTorch SGD with no decay, `dampening=0`, and `nesterov=False`.
-Nesterov adds a look-ahead correction. Enable `nesterov=True` with positive momentum and `dampening=0`.
+Momentum retains previous gradient directions. These equations omit weight decay and dampening.
+Nesterov momentum adds a look-ahead correction to the update direction.
 
-### Adam
+#### Adam
 Adam combines moving averages of gradients and squared gradients with coordinate-wise scaling.
-Initialize both moment buffers to zero. For coordinate $j$, $0 <= beta_1, beta_2 < 1$, and $epsilon > 0$:
+Initialize both moment buffers to zero. Let $theta_(t,j)$ and $g_(t,j)$ be coordinate $j$ of the parameters and gradient at update $t$.
+For $0 <= beta_1, beta_2 < 1$ and $epsilon > 0$:
 $$
 m_(t,j) &<- beta_1 m_(t-1,j) + (1-beta_1) g_(t,j) \
 v_(t,j) &<- beta_2 v_(t-1,j) + (1-beta_2) g_(t,j)^2 \
@@ -54,7 +55,7 @@ theta_(t,j) &<- theta_(t-1,j) - eta_t frac(hat(m)_(t,j), sqrt(hat(v)_(t,j)) + ep
 $$
 These equations omit weight decay and AMSGrad. The square, square root, and division act per coordinate.
 
-### AdamW
+#### AdamW
 AdamW decouples weight decay from Adam's moment estimates. For $lambda >= 0$, replace Adam's parameter update with:
 $$
 theta_(t,j) <- (1-eta_t lambda) theta_(t-1,j) - eta_t frac(hat(m)_(t,j), sqrt(hat(v)_(t,j)) + epsilon)
@@ -62,110 +63,54 @@ $$
 With ordinary Adam's coupled L2 penalty, $lambda theta_(t-1,j)$ enters the gradient and therefore the moments. These are different regularizers.
 
 ### Learning-rate scheduling
-Keep the rate constant without a scheduler. Common alternatives are:
+In this section, let $t >= 0$ count completed schedule intervals and $eta_0 > 0$ be the base rate.
+An interval can be an epoch or a parameter update. The optimizer uses $eta(t)$ during the next interval.
+Without scheduling, the rate stays constant:
+$$
+eta(t) := eta_0
+$$
 
-| Schedule                         | Behavior                                                        | Main settings                   |
-| -------------------------------- | --------------------------------------------------------------- | ------------------------------- |
-| `StepLR`                         | Multiply the rate by `gamma` every `step_size` calls            | Interval and decay factor       |
-| `CosineAnnealingLR`              | Follow a cosine curve toward `eta_min` over the planned horizon | `T_max`, minimum rate           |
-| `LinearLR` + `CosineAnnealingLR` | Increase from a fraction of the base rate, then decay           | Warmup length and total horizon |
-| `ReduceLROnPlateau`              | Reduce the rate after validation stops improving                | `mode`, `factor`, `patience`    |
+#### Step decay
+For an integer interval $s >= 1$ and decay factor $0 < gamma < 1$:
+$$
+eta(t) := eta_0 gamma^(display(floor(t/s)))
+$$
+The first reduction occurs after $s$ completed intervals.
 
-# 03. Practical
+#### Cosine decay
+For an integer horizon $t_"max" >= 1$, $0 <= t <= t_"max"$, and $0 <= eta_"min" <= eta_0$:
+$$
+eta(t) := eta_"min" + (eta_0-eta_"min")/2 (1 + cos(pi t/t_"max"))
+$$
+The rate starts at $eta_0$ and reaches $eta_"min"$ at $t=t_"max"$. This decay does not include restarts.
 
-## Example
-
-```py
-import torch
-from torch import nn
-from torch import optim
-from torch.utils.data import DataLoader, TensorDataset
-
-
-EPOCHS = 20
-
-torch.manual_seed(0)
-
-x = torch.randn(128, 8)
-y = (x @ torch.randn(8, 3)).argmax(dim=1)
-
-train_ds = TensorDataset(x[:96], y[:96])
-train_dl = DataLoader(train_ds, batch_size=16, shuffle=True)
-x_val, y_val = x[96:], y[96:]
-
-model = nn.Linear(8, 3)
-criterion = nn.CrossEntropyLoss()
-optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
-# optimizer = torch.optim.SGD(model.parameters(), lr=1e-2)
-# optimizer = torch.optim.SGD(model.parameters(), lr=1e-2, momentum=0.9)
-# optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
-scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=5, gamma=0.5)
-# scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS, eta_min=1e-6)
-
-for epoch in range(1, EPOCHS + 1):
-    model.train()
-    for x, y in train_dl:
-        optimizer.zero_grad(set_to_none=True)
-        loss = criterion(model(x), y)
-        loss.backward()
-        optimizer.step()
-        
-    model.eval()
-    with torch.inference_mode():
-        val_loss = criterion(model(x_val), y_val).item()
-        
-    scheduler.step()
-```
-
-### Linear warmup followed by cosine decay
-
-```py
-warmup_epochs = 2  # Require 0 < warmup_epochs < epochs.
-warmup = torch.optim.lr_scheduler.LinearLR(
-    optimizer, start_factor=0.1, end_factor=1.0, total_iters=warmup_epochs
+#### Linear warmup followed by cosine decay
+Let $w$ be an integer warmup length with $0 < w < t_"max"$, and let $0 < alpha <= 1$ be the initial rate fraction.
+$$
+eta(t) := cases(
+  eta_0 (alpha + (1-alpha) t/w) quad &"if" 0 <= t < w,
+  eta_"min" + display((eta_0-eta_"min")/2) (1 + cos(display(pi (t-w)/(t_"max"-w)))) quad &"if" w <= t <= t_"max",
 )
-cosine = torch.optim.lr_scheduler.CosineAnnealingLR(
-    optimizer, T_max=epochs - warmup_epochs, eta_min=1e-5
+$$
+The rate starts at $alpha eta_0$, reaches $eta_0$ at $t=w$, then reaches $eta_"min"$ at $t=t_"max"$.
+
+#### Reduce on plateau
+Here $t >= 1$ counts validation checks. Start with $eta(0)=eta_0$ and establish the best metric at the first check.
+Let $c_t$ count checks without sufficient improvement since the last improvement or reduction, before deciding the current rate change.
+For integer patience $p >= 0$, decay factor $0 < gamma < 1$, and $0 <= eta_"min" <= eta_0$:
+$$
+eta(t) := cases(
+  max(eta_"min", gamma eta(t-1)) quad &"if" c_t > p,
+  eta(t-1) quad &"otherwise",
 )
-scheduler = torch.optim.lr_scheduler.SequentialLR(
-    optimizer, schedulers=[warmup, cosine], milestones=[warmup_epochs]
-)
-```
+$$
+Compare against the best metric using a chosen improvement threshold and minimization or maximization direction.
+Reset the counter on sufficient improvement or after a reduction event. Thus a reduction requires $p+1$ consecutive non-improving checks.
+This idealized rule omits cooldown and numerical tolerances.
 
-### Reduce on plateau
-
-```py
-scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-    optimizer, mode="min", factor=0.1, patience=5
-)
-
-for epoch in range(1, EPOCHS + 1):
-    model.train()
-    for x, y in train_dl:
-        optimizer.zero_grad(set_to_none=True)
-        loss = criterion(model(x), y)
-        loss.backward()
-        optimizer.step()
-        
-    model.eval()
-    with torch.inference_mode():
-        val_loss = criterion(model(x_val), y_val).item()
-        
-    scheduler.step(val_loss) # must pass in the monitoring metric
-```
-
-## Parameters
-
-| Parameter                  | Effect                                                                                               | **Defaults**                    |
-| -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `lr` ($eta$)               | Smaller learning rates takes more time train while larger learning rates makes it harder to converge | SGD: `1e-2`; Adam/AdamW: `1e-3` |
-| `momentum` ($mu$)          | Gradient persistence in SGD                                                                          | `0.9`                           |
-| `betas` ($beta_1, beta_2$) | Adam moment smoothing                                                                                | `(0.9, 0.999)`                  |
-| `weight_decay` ($lambda$)  | Regularization strength                                                                              | `1e-2` with AdamW               |
-
-# 04. References
+# 03. References
 - [[Optimization Basics]]
 - [[Derivatives & Gradients]]
+- [[05 - Deep Neural Nets/Loss & Optimizers/Optimizers|Optimizers — practical guide]]
 - [PyTorch optimization and scheduler guide](https://docs.pytorch.org/docs/stable/optim.html).
-- PyTorch API: [SGD](https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html), [Adam](https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html), and [AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html).
-- PyTorch API: [SequentialLR](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.SequentialLR.html) and [ReduceLROnPlateau](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html).
+- Scheduler formulas: [Step decay](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.StepLR.html), [cosine decay](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.CosineAnnealingLR.html), and [plateau reduction](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.ReduceLROnPlateau.html).
