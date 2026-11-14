@@ -63,13 +63,14 @@ Apply these conventions to math authored or adapted for knowledge notes. Preserv
 | Scalar | Plain lowercase Latin or Greek letter | `a`, `alpha` |
 | Vector | Lowercase Latin or Greek letter styled with `vb` | `vb(x)`, `vb(alpha)` |
 | Matrix or tensor | Uppercase Latin or Greek letter styled with `vb` | `vb(W)`, `vb(Theta)` |
-| Function | Plain lowercase single-letter name, regardless of return type; descriptive names follow the rules below | `f(vb(x))`, `sigma(x)` |
+| Function | Plain lowercase single-letter name by default, regardless of return type; descriptive names follow the rules below | `f(vb(x))`, `sigma(x)` |
 
 - The closed list of uppercase scalar exceptions is `C` for SVM regularization, `H` for height, `W` for width, `T` for the final time/token index, and `L` for the final network layer. Use `H` also for Shannon entropy and cross-entropy, distinguished by their inputs: `H(vb(p))` and `H(vb(p), vb(q))`. These functions are exceptions to lowercase function naming. Other scalar counts and dimensions use lowercase symbols.
+- Use plain uppercase `P` for the probability function, such as `P(y)`, `P(hat(y) = y)`, and `P(y | x)`. This is an exception to lowercase function naming. A probability distribution represented as a vector follows standard vector notation, such as `vb(p)`.
 - Use blackboard-bold `EE` for expectation, such as `EE[x]` and `EE[vb(x)]`.
 - A matrix or tensor may use a lowercase Greek letter when its uppercase form is visually ambiguous with a Latin letter, such as `vb(alpha)` instead of `vb(Alpha)`.
 - Use `vb(Theta)` for model parameters, treating the parameter symbol as a matrix/tensor symbol for naming purposes. This convention does not assert that heterogeneous parameters form one rectangular matrix; describe actual shapes accurately.
-- Use lowercase, unbold symbols for scalar components: `w_(i,j)` is an entry of `vb(W)`, while `vb(x)_i` denotes an indexed whole vector. Define sample, feature, and other index meanings locally.
+- When indexing a vector, matrix, or tensor, retain the base object's letter case and `vb` styling even if the result is a scalar: `vb(v)_i` is a scalar entry of `vb(v)`, and `vb(A)_(i,j)` is a scalar entry of `vb(A)`. Do not rewrite these as `v_i` or `a_(i,j)`. Define sample, feature, and other index meanings locally, including whether an index selects a scalar component or a whole vector, matrix, or tensor.
 - Keep indices and labels outside type styling: use `vb(x)_i`, not `vb(x_i)`, and `cal(D)_"train"`, not `cal(D_"train")`.
 - Do not globally reserve overloaded symbols such as `sigma`. Define meanings in each scope. When meanings coexist and styling does not distinguish them, use suffixes or different symbols.
 - Batch orientation, index origins, and other unspecified shape or indexing conventions remain local to each note; state them when relevant.
