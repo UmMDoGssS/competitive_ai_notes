@@ -260,22 +260,22 @@ class MyModel(nn.Module):
 
 | **Parameter**              | **Effect**                             | **PyTorch defaults** |
 | -------------------------- | -------------------------------------- | -------------------- |
-| `negative_slope` ($alpha$) | Sets the slope for the negative inputs | $0.01$               |
+| `negative_slope` ($alpha$) | Sets the slope for the negative inputs | `0.01`               |
 
 ### PReLU
 
 | **Parameter**    | **Effect**                                     | **Pytorch defaults** |
 | ---------------- | ---------------------------------------------- | -------------------- |
-| `num_parameters` | Uses one shared slope or one slope per channel | $1$                  |
-| `init` ($w_0$)   | Initializes the learned slope                  | $0.25$               |
+| `num_parameters` | Uses one shared slope or one slope per channel | `1`                  |
+| `init` ($w_0$)   | Initializes the learned slope                  | `0.25`               |
 PReLU uses one shared slope or one per channel. PyTorch treats dimension 1 as channels for inputs with at least two dimensions.
 
 ### RReLU
 
-| **Parameter** | **Effect**        | **PyTorch defaults** |
-| ------------- | ----------------- | -------------------- |
-| `lower` ($l$) | Lower slope bound | $display(1 / 8)$     |
-| `upper` ($u$) | Upper slope bound | $display(1 / 3)$     |
+| **Parameter** | **Effect**        | **PyTorch defaults**           |
+| ------------- | ----------------- | ------------------------------ |
+| `lower` ($l$) | Lower slope bound | `0.125` ($1 / 8$)              |
+| `upper` ($u$) | Upper slope bound | `0.3333333333333333` ($1 / 3$) |
 
 ### GELU
 
@@ -287,7 +287,7 @@ PReLU uses one shared slope or one per channel. PyTorch treats dimension 1 as ch
 
 | **Parameter** | **Effect**                         | **PyTorch default** |
 | ------------- | ---------------------------------- | ------------------- |
-| `alpha`       | Sets the negative saturation value | $1.0$               |
+| `alpha`       | Sets the negative saturation value | `1.0`               |
 
 # 04. References
 - [He et al. (2015), “Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification”](https://arxiv.org/abs/1502.01852)
