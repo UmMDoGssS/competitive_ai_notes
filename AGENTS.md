@@ -58,12 +58,13 @@ Apply these conventions to math authored or adapted for knowledge notes. Preserv
 
 ### Values and functions
 
-| Object | Convention | Typst examples |
-| --- | --- | --- |
-| Scalar | Plain lowercase Latin or Greek letter | `a`, `alpha` |
-| Vector | Lowercase Latin or Greek letter styled with `vb` | `vb(x)`, `vb(alpha)` |
-| Matrix or tensor | Uppercase Latin or Greek letter styled with `vb` | `vb(W)`, `vb(Theta)` |
-| Function | Plain lowercase single-letter name by default, regardless of return type; descriptive names follow the rules below | `f(vb(x))`, `sigma(x)` |
+| Object                | Convention                                                                                                         | Typst examples         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------- |
+| Scalar                | Plain lowercase Latin or Greek letter                                                                              | `a`, `alpha`           |
+| Vector                | Lowercase Latin or Greek letter styled with `vb`                                                                   | `vb(x)`, `vb(alpha)`   |
+| Matrix or tensor      | Uppercase Latin or Greek letter styled with `vb`                                                                   | `vb(W)`, `vb(Theta)`   |
+| Ones vector or matrix | `0` or `1` styled with `vb`; shape must be explicitly declared                                                     | `vb(0)`, `vb(1)`       |
+| Function              | Plain lowercase single-letter name by default, regardless of return type; descriptive names follow the rules below | `f(vb(x))`, `sigma(x)` |
 
 - The closed list of uppercase scalar exceptions is `C` for SVM regularization, `H` for height, `W` for width, `T` for the final time/token index, and `L` for the final network layer. Use `H` also for Shannon entropy and cross-entropy, distinguished by their inputs: `H(vb(p))` and `H(vb(p), vb(q))`. These functions are exceptions to lowercase function naming. Other scalar counts and dimensions use lowercase symbols.
 - Use plain uppercase `P` rather than `p` for probability-function notation, including event probabilities, probability masses, and continuous probability densities, such as `P(y)`, `P(hat(y) = y)`, and `P(y | x)`. This is an exception to lowercase function naming. Distinguish probabilities from densities by context, not letter case.
