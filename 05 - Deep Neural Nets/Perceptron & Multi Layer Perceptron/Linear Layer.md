@@ -36,7 +36,7 @@ vb(y)_i &= sum_(j=1)^n vb(W)_(i,j) vb(x)_j + vb(b)_i
 $$
 Each output component has its own weights and bias. Setting the bias vector to zero gives a strictly linear map.
 
-For a row batch, let $vb(1) in RR^n$ be a column vector whose entries are all one:
+For a row batch, let $vb(1) in RR^(abs(cal(B)))$ be a column vector whose entries are all one:
 $$
 vb(Y) := vb(X) vb(W)^T + vb(1) vb(b)^T
 $$
@@ -47,7 +47,7 @@ The layer has $m times n + m$ learned scalar parameters with bias, or $m times n
 The layer has no independent loss function. Its gradients come from a scalar loss $cal(L)$ in the surrounding model.
 Define the upstream gradient:
 $$
-vb(G) := pdv(cal(L), vb(Y)) in RR^(n times m)
+vb(G) := pdv(cal(L), vb(Y)) in RR^(abs(cal(B)) times m)
 $$
 Then:
 $$
@@ -69,7 +69,7 @@ If `bias=False`, omit the bias terms and bias gradient.
 | `(BATCH_SIZE, in_dim)` | `(BATCH_SIZE, out_dim)` | Row batch                                        |
 | `(..., in_dim)`        | `(..., out_dim)`        | Any number of leading dimensions, including none |
 
-- `layer.weight` has shape `(in_dim, out_dim)`. The row-batch calculation uses `x @ layer.weight.T`, not `x @ layer.weight`.
+- `layer.weight` has shape `(out_dim, in_dim)`. The row-batch calculation uses `x @ layer.weight.T`, not `x @ layer.weight`.
 - `layer.bias` has shape `(out_dim,)`, or is `None` when `bias=False`.
 - The same parameters apply at every leading-dimension position. The layer does not mix samples or token positions.
 - For ordinary real-valued use without mixed precision, match the input's floating-point dtype and device to the layer's parameters.
