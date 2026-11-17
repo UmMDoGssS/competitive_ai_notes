@@ -9,7 +9,7 @@ With bias, the transformation is affine rather than strictly linear. The layer d
 # 02. Theory
 
 ## Foundation
-Let $d$ be the input width, $m$ the output width, and $n$ the batch size. Assume positive integer widths and batch size.
+Let $n$ be the input width, $m$ the output width, and $abs(cal(B))$ the batch size. Assume positive integer widths and batch size.
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]].
 
 | Object  | Space                      | Meaning               |
