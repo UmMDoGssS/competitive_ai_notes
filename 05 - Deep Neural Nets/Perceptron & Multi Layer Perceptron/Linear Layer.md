@@ -18,11 +18,13 @@ Individual vectors are columns. A batch stores samples as rows, as in [[Vectors 
 | $vb(W)$ | $RR^(m times n)$           | Learned weight matrix |
 | $vb(b)$ | $RR^m$                     | Learned bias vector   |
 | $vb(y)$ | $RR^m$                     | One output vector     |
-| $vb(X)$ | $RR^(abs(cal(B)) times d)$ | Input batch           |
+| $vb(X)$ | $RR^(abs(cal(B)) times n)$ | Input batch           |
 | $vb(Y)$ | $RR^(abs(cal(B)) times m)$ | Output batch          |
-
 Mathematical indices start at one. Index $i$ selects an output component, $j$ an input component, and $r$ a sample.
 For example, $vb(W)_(i,j)$ is a scalar weight, and $vb(X)_(r,j)$ is a scalar input feature.
+
+## Assumptions
+Assumes the data can be predicted using a linear transformation. However when many linear layers are put together in series with activation functions between them, the model may learn non linear relationships.
 
 ## Formula
 
@@ -30,7 +32,7 @@ For example, $vb(W)_(i,j)$ is a scalar weight, and $vb(X)_(r,j)$ is a scalar inp
 For one input:
 $$
 vb(y) &:= f(vb(x)) = vb(W) vb(x) + vb(b) \
-vb(y)_i &= sum_(j=1)^d vb(W)_(i,j) vb(x)_j + vb(b)_i
+vb(y)_i &= sum_(j=1)^n vb(W)_(i,j) vb(x)_j + vb(b)_i
 $$
 Each output component has its own weights and bias. Setting the bias vector to zero gives a strictly linear map.
 
@@ -67,8 +69,8 @@ If `bias=False`, omit the bias terms and bias gradient.
 | `(BATCH_SIZE, in_dim)` | `(BATCH_SIZE, out_dim)` | Row batch                                        |
 | `(..., in_dim)`        | `(..., out_dim)`        | Any number of leading dimensions, including none |
 
-- `layer.weight` has shape `(m, d)`. The row-batch calculation uses `x @ layer.weight.T`, not `x @ layer.weight`.
-- `layer.bias` has shape `(m,)`, or is `None` when `bias=False`.
+- `layer.weight` has shape `(in_dim, out_dim)`. The row-batch calculation uses `x @ layer.weight.T`, not `x @ layer.weight`.
+- `layer.bias` has shape `(out_dim,)`, or is `None` when `bias=False`.
 - The same parameters apply at every leading-dimension position. The layer does not mix samples or token positions.
 - For ordinary real-valued use without mixed precision, match the input's floating-point dtype and device to the layer's parameters.
 - Outputs are unrestricted real values, not probabilities.
