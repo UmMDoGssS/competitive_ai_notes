@@ -136,17 +136,6 @@ tensor([[-1.5000, -2.5000],
 | `device`             | Selects the parameter device at construction.              | `None`: current default device. Set to GPU with `"cuda"` |
 | `dtype`              | Selects the parameter dtype at construction.               | `None`: current default floating-point dtype             |
 
-These constructor settings are not learned. The learned state is `weight` and, when enabled, `bias`.
-The constructor's `bias` argument is a Boolean switch. The attribute `layer.bias` holds the learned vector or `None`.
-
-By default, PyTorch samples weights and enabled biases uniformly between $-1 / sqrt(n)$ and $1 / sqrt(n)$.
-
-## Tuning
-- Keep `in_features` consistent with the upstream representation. Set an output head's width from the task, such as one logit per class.
-- Tune hidden-layer width against validation performance and parameter cost. There is no universal best width.
-- Start with PyTorch's default initialization unless the architecture requires a different scheme.
-- Keep bias enabled unless a specific architectural reason makes it redundant. `bias=False` removes only the offset, not the learned weights.
-
 # 04. References
 - [PyTorch API: `torch.nn.Linear`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) — shapes, constructor settings, learned state, and initialization.
 - [[Vectors & Matrices]] — matrix products and row-batch orientation.
