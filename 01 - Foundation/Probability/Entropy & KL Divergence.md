@@ -3,11 +3,13 @@ tags: [Theory]
 ---
 
 # 01. Overview
+
 Discrete uncertainty, cross-entropy, and Kullback–Leibler (KL) divergence. These quantities connect probability distributions to classification losses.
 
 # 02. Theory
 
 ## Definition
+
 Let $vb(p), vb(q) in RR^c$ describe distributions over the same $c$ outcomes. Their entries are nonnegative and each vector sums to one.
 Here $i$ indexes outcomes.
 Use natural logarithms, so units are nats. Base-two logarithms give bits.
@@ -35,6 +37,7 @@ $$
 Terms with $vb(p)_i = 0$ contribute zero, including $0 log(0)$. If $vb(p)_i > 0$ but $vb(q)_i = 0$, cross-entropy and KL divergence are infinite.
 
 ## Properties
+
 $$
 H(vb(p),vb(q)) &= H(vb(p)) + "KL"(vb(p),vb(q)) \
 0 &<= H(vb(p)) <= log(c) \
@@ -47,6 +50,7 @@ $$
 - These definitions and entropy bounds are discrete. Do not apply the bounds to probability densities.
 
 ### Classification connection
+
 For a one-hot target $vb(p)$ with true class $y$:
 $$
 H(vb(p),vb(q)) = -log(vb(q)_y)
@@ -64,6 +68,7 @@ $$
 With conditionally independent labels, the summed loss is the negative conditional log-likelihood. Averaging only rescales it.
 
 ## Example
+
 For the distributions:
 $$
 vb(p) &:= vec(delim: "[", 0.5,0.5) \
@@ -77,6 +82,7 @@ H(vb(p),vb(q)) &= 1/2 log(16/3) approx 0.837 \
 $$
 
 # 03. References
+
 - [[Random Variables & Distributions]]
 - [[Likelihood & Estimation]]
 - [Goodfellow, Bengio, and Courville, *Deep Learning*, §3.13](https://www.deeplearningbook.org/contents/prob.html).

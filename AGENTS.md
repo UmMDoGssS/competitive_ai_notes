@@ -23,6 +23,10 @@ Store each problem note at:
 00 - Problems/<YYYY-mm-dd>/<Task name>/<Task name>.md
 ```
 
+## Markdown formatting
+
+Leave exactly one blank line above and below every Markdown heading. If a file has no frontmatter, its first H1 heading may start on the first line.
+
 ## Templates
 
 Every knowledge note uses one of four templates. Before creating or restructuring a note, choose its type and read the corresponding annotated template:

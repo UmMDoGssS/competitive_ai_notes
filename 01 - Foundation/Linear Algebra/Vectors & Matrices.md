@@ -3,11 +3,13 @@ tags: [Theory]
 ---
 
 # 01. Overview
+
 Shape rules and geometry for linear layers, feature vectors, and batched computation.
 
 # 02. Theory
 
 ## Definition
+
 Vectors are columns. Let $vb(x), vb(y) in RR^d$, $vb(A) in RR^(m times d)$, and $vb(B) in RR^(d times k)$. Indices start at one.
 A single index selects a vector component. Two indices select a matrix entry by row and column.
 
@@ -23,6 +25,7 @@ Addition requires matching shapes. Elementwise multiplication differs from matri
 ## Properties
 
 ### Algebra and shape checks
+
 Transpose reverses products:
 $$
 (vb(A) vb(B))^T = vb(B)^T vb(A)^T
@@ -41,6 +44,7 @@ $$
 A linear layer adds the same bias vector $vb(b) in RR^m$ to every output row.
 
 ### Norms and projections
+
 $$
 norm(vb(x)) &= sqrt(sum_(i=1)^d vb(x)_i^2) \
 norm(vb(x))_1 &:= sum_(i=1)^d abs(vb(x)_i) \
@@ -54,6 +58,7 @@ $$
 Here $theta$ is their angle, and $vb(p)$ projects $vb(x)$ onto the line through $vb(y)$. Orthogonal vectors have zero dot product.
 
 ### Span and rank
+
 - The span of a collection of vectors contains all their linear combinations.
 - Vectors are linearly independent if no vector is a linear combination of the others.
 - Rank is the number of independent columns, equal to the number of independent rows.
@@ -63,6 +68,7 @@ op("rank")(vb(A)) <= min(m, d)
 $$
 
 ## Example
+
 $$
 vb(A) &:= mat(delim: "[", 1, 2; 3, 4) \
 vb(x) &:= vec(delim: "[", 1, 2) \
@@ -71,4 +77,5 @@ norm(vb(x)) &= sqrt(5)
 $$
 
 # 03. References
+
 - [Goodfellow, Bengio, and Courville, *Deep Learning*, Chapter 2](https://www.deeplearningbook.org/contents/linear_algebra.html).

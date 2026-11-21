@@ -3,14 +3,17 @@ tags: [Method]
 ---
 
 # 01. Overview
+
 Mean squared error (MSE) and mean absolute error (MAE) are regression losses. MSE squares each prediction error, while MAE takes its absolute value. Squaring gives large errors more influence relative to small errors.
 
 # 02. Theory
 
 ## Objectives
+
 Train the model to minimize the mean squared or absolute difference between predictions and targets. Opposite-signed errors cannot cancel because each term is nonnegative.
 
 ## Foundation
+
 Let $m$ be the output width and $abs(cal(B))$ the batch size. Both are positive integers.
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]].
 
@@ -25,7 +28,9 @@ A residual is a prediction minus its target. Let $vb(r) := vb(hat(y)) - vb(y)$ f
 For a batch, let $vb(R) := vb(hat(Y)) - vb(Y)$.
 
 ## Formula
+
 ### MSE
+
 For one sample and for a batch, respectively:
 $$
 cal(L)_"mse" (vb(hat(y)), vb(y)) &:= 1/m sum_(j=1)^m vb(r)_j^2 \
@@ -38,6 +43,7 @@ pdv(cal(L)_"mse", vb(hat(Y))_(i,j)) &= 2/(abs(cal(B)) m) vb(R)_(i,j)
 $$
 
 ### MAE
+
 For one sample and for a batch, respectively:
 $$
 cal(L)_"mae" (vb(hat(y)), vb(y)) &:= 1/m sum_(j=1)^m abs(vb(r)_j) \
@@ -75,6 +81,7 @@ MAE: 1.25, gradient: [[0.0, 0.25], [0.25, -0.25]]
 ```
 
 ## Limitations
+
 - Large residuals can dominate MSE and its gradient. Check large errors for mislabeled targets before changing the loss.
 - MAE's gradient magnitude is the same for all nonzero residuals under a fixed reduction and element count. A small nonzero error does not get a smaller gradient than a large one.
 - Neither loss compensates for differences in output units or scales. With multiple outputs, inspect per-output validation errors as well as the overall loss.
@@ -96,6 +103,7 @@ This default applies to both PyTorch `nn.MSELoss` and `nn.L1Loss`.
 | `reduction`   | `"mean"` for a scalar training loss.     | Use `"none"` to inspect validation errors separately for each output. |
 
 # 04. References
+
 - [[Vectors & Matrices]] and [[Derivatives & Gradients]]
 - PyTorch API: [MSELoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html) and [L1Loss](https://docs.pytorch.org/docs/stable/generated/torch.nn.L1Loss.html)
 - [PyTorch autograd: Gradients for non-differentiable functions](https://docs.pytorch.org/docs/stable/notes/autograd.html#gradients-for-non-differentiable-functions)

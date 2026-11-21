@@ -3,17 +3,21 @@ tags: [Method]
 ---
 
 # 01. Overview
+
 ReLU is a cheap hidden-layer activation. Its variants change the negative branch, while GELU and SiLU provide smooth alternatives.
 
 # 02. Theory
 
 ## Objectives
+
 Add nonlinearity between layers. Otherwise, a stack of affine layers reduces to one affine layer.
 
 ## Formula
+
 Let $z$ be a scalar preactivation. Apply each function elementwise to tensors.
 
 ### ReLU
+
 $$
 "ReLU"(z) &:= max(z, 0)\
 "ReLU"'(z) &= cases(
@@ -24,6 +28,7 @@ $$
 ReLU blocks gradients for negative inputs. At $z = 0$, it is not differentiable.
 
 ### LeakyReLU
+
 $$
 "LeakyReLU"(z) &:= max(z, 0) + alpha min(z, 0)\
 "LeakyReLU"'(z) &= cases(
@@ -35,6 +40,7 @@ Where:
 - $alpha$ is a fixed negative-branch slope, usually $0 < alpha < 1$.
 
 ### PReLU
+
 $$
 "PReLU"(z) &:= max(z, 0) + w min(z, 0)\
 "PReLU"'(z) &= cases(
@@ -48,6 +54,7 @@ Where:
 LeakyReLU and PReLU are not differentiable at zero unless their slope is $1$. Frameworks choose a backward convention there.
 
 ### RReLU
+
 Randomized Leaky ReLU (RReLU) samples its negative-branch slope during training.
 $$
 "RReLU"(z) &:= max(z, 0) + alpha min(z, 0)\
@@ -64,6 +71,7 @@ Where:
 The derivative holds the sampled slope fixed. At zero, RReLU is not differentiable unless $alpha = 1$.
 
 ### GELU
+
 Let $c$ and $P$ be the standard normal cumulative distribution function and probability density function.
 $$
 "GELU"(z) &:= z c(z)\
@@ -76,6 +84,7 @@ $$
 $$
 
 ### SiLU
+
 $$
 "SiLU"(z) &:= z sigma(z)\
 "SiLU"'(z) &= sigma(z) + z sigma(z)(1 - sigma(z))\
@@ -84,6 +93,7 @@ Where:
 - $sigma$ is the logistic [[Sigmoid & Softmax|sigmoid]]. SiLU is also called Swish.
 
 ### ELU
+
 $$
 "ELU"(z) &:= cases(
     z & "if" z >= 0,
@@ -101,11 +111,13 @@ Very negative inputs make ELU's gradient approach zero.
 # 03. Practical
 
 ## Workflow
+
 Use these activations in hidden layers. Choose the output activation separately for the task and loss.
 
 ## Example
 
 ### ReLU
+
 ```py
 import torch.nn as nn
 import torch.nn.functional as F
@@ -128,6 +140,7 @@ class MyModel(nn.Module):
 ```
 
 ### LeakyReLU
+
 ```py
 import torch.nn as nn
 import torch.nn.functional as F
@@ -150,6 +163,7 @@ class MyModel(nn.Module):
 ```
 
 ### PReLU
+
 ```py
 import torch.nn as nn
 
@@ -168,6 +182,7 @@ class MyModel(nn.Module):
 ```
 
 ### RReLU
+
 Pass `self.training` to the functional version so `model.eval()` switches both activations to the mean slope.
 ```py
 import torch.nn as nn
@@ -188,6 +203,7 @@ class MyModel(nn.Module):
 ```
 
 ### GELU
+
 ```py
 import torch.nn as nn
 import torch.nn.functional as F
@@ -210,6 +226,7 @@ class MyModel(nn.Module):
 ```
 
 ### SiLU
+
 ```py
 import torch.nn as nn
 import torch.nn.functional as F
@@ -232,6 +249,7 @@ class MyModel(nn.Module):
 ```
 
 ### ELU
+
 ```py
 import torch.nn as nn
 import torch.nn.functional as F
@@ -252,7 +270,6 @@ class MyModel(nn.Module):
         x = self.linear3(x)
         return x
 ```
-
 
 ## Parameters
 
@@ -302,6 +319,7 @@ PyTorch treats dimension 1 as channels for inputs with at least two dimensions.
 | GELU `approximate`       | `"none"` for exact GELU. | Use `"tanh"` when reproducing a model that used the tanh approximation. |
 
 # 04. References
+
 - [He et al. (2015), “Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification”](https://arxiv.org/abs/1502.01852)
 - [Hendrycks and Gimpel (2016), “Gaussian Error Linear Units (GELUs)”](https://arxiv.org/abs/1606.08415)
 - [Elfwing et al. (2017), “Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning”](https://arxiv.org/abs/1702.03118)

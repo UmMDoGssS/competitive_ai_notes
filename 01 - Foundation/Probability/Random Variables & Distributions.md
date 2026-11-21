@@ -3,11 +3,13 @@ tags: [Theory]
 ---
 
 # 01. Overview
+
 Probability distributions and summary statistics used to describe data, noise, and model outputs.
 
 # 02. Theory
 
 ## Definition
+
 Let $x$ and $y$ be scalar random variables, with possible values $t$ and $u$.
 
 **Discrete: probability mass function (PMF)**
@@ -37,6 +39,7 @@ $$
 ## Properties
 
 ### Moments
+
 Assume the required expectations exist. Define:
 $$
 mu_x &:= EE[x] \
@@ -63,6 +66,7 @@ $$
 The diagonal contains variances. Off-diagonal entries contain covariances.
 
 ### Common distributions
+
 The mass or density is zero outside the stated support. Let $0 < theta < 1$, $a < b$, and $sigma > 0$.
 
 **Bernoulli**
@@ -104,9 +108,11 @@ $$
 Bernoulli and binomial also allow $theta=0$ or $theta=1$ as degenerate cases.
 
 ## Example
+
 A Bernoulli variable with $theta := 0.2$ has mean $0.2$ and variance $0.16$.
 For $x$ uniform on $[-1,1]$ and $y := x^2$, the covariance is zero by symmetry, but $y$ depends on $x$.
 
 # 03. References
+
 - [[Probability & Bayes Rule]]
 - [Goodfellow, Bengio, and Courville, *Deep Learning*, §§3.3, 3.9–3.10](https://www.deeplearningbook.org/contents/prob.html).

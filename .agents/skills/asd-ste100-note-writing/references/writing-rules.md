@@ -69,6 +69,7 @@ of measurement — those belong to project/style conventions, not this guide.
 ## Section 1 — Words
 
 ### Rule 1.1 — Use approved words only
+
 Use words that are (a) approved in the controlled dictionary, (b) technical nouns,
 or (c) technical verbs. Everything else is avoided.
 
@@ -77,6 +78,7 @@ genuine technical nouns/verbs (API names, protocol names, identifiers). If a fan
 word has a plain equivalent, use the plain one.
 
 ### Rule 1.2 — Correct part of speech
+
 Use an approved word only as its specified part of speech. Do not turn a noun into
 a verb or vice-versa.
 
@@ -87,6 +89,7 @@ a verb or vice-versa.
 Rephrase with a real verb + noun.
 
 ### Rule 1.3 — Approved meaning only
+
 Use each word only with its approved meaning.
 
 - "follow" = *come after / go after*: "Do the steps that follow:"
@@ -96,6 +99,7 @@ Use each word only with its approved meaning.
 Pick the word whose primary meaning fits.
 
 ### Rule 1.4 — Approved forms of verbs and adjectives
+
 Use only the approved (simple) verb forms — infinitive/imperative, simple present,
 simple past, past participle (as adjective). Use base/comparative/superlative for
 adjectives.
@@ -104,6 +108,7 @@ adjectives.
 the file", not "The system has been removing the file".
 
 ### Rule 1.5 — Technical nouns are allowed (22 categories)
+
 A **technical noun** names a specific concept in a subject field. STE lists 22
 categories (parts, vehicles, tools, materials, facilities, systems, math/science,
 navigation, units, quoted text, roles/orgs, body parts, personal effects, medical,
@@ -114,11 +119,13 @@ military ops, law, life forms).
 `Content-Type`) are technical nouns — use them precisely and verbatim.
 
 ### Rule 1.6 — Unapproved words only as technical nouns
+
 A word that is otherwise not approved may be used **only** when it is a technical
 noun or part of one (e.g., "backup" as an ICT technical noun: "Do the backup of the
 computer").
 
 ### Rule 1.7 — Do not use technical nouns as verbs
+
 - Not: "Oil the surfaces." → "Apply oil to the surfaces."
 - Not: "If it will snow…" → "If snow will fall…"
 
@@ -126,12 +133,14 @@ computer").
 approved verb); "email the file" → "send the file by email" when in doubt.
 
 ### Rule 1.8 — Use the established term
+
 If your company/industry/subject field already has an approved term, use it.
 
 **LLM application**: Match the vault's existing terminology. If the note says
 "operation", do not switch to "task"/"job"/"action" for the same thing.
 
 ### Rule 1.9 — Keep technical nouns short
+
 When you must coin a term, keep it short (≤ 3 words) and easy to understand. Rely on
 context/reference numbers instead of piling on adjectives.
 
@@ -139,6 +148,7 @@ context/reference numbers instead of piling on adjectives.
 - Yes: "the four screws (10)"
 
 ### Rule 1.10 — No regional words, slang, or jargon
+
 Avoid words only some readers know.
 
 - Not: "do not **brick** the router" → "do not make the router unusable".
@@ -148,6 +158,7 @@ Avoid words only some readers know.
 engineer must understand every line without extra context.
 
 ### Rule 1.11 — One term per item
+
 Do not use different terms for the same thing. If it's the "actuator", call it the
 "actuator" every time — not "servo control unit" then "control unit".
 
@@ -155,6 +166,7 @@ Do not use different terms for the same thing. If it's the "actuator", call it t
 the whole note. Consistency beats variety.
 
 ### Rule 1.12 — Technical verbs are allowed (4 categories)
+
 A **technical verb** names a specific process: (1) manufacturing, (2) computer
 processes & applications — `click, enter, press, type, copy, delete, install,
 reboot, update, upload, download, boot, debug, format`, (3) subject-field actions,
@@ -165,10 +177,12 @@ verb.
 `commit`) are legitimate technical verbs — use them plainly and consistently.
 
 ### Rule 1.13 — Do not use technical verbs as nouns
+
 - Not: "Give the hole a 0.20-inch ream." → "Ream the hole to 0.20 inch."
 - The past participle **can** be an adjective: "the reamed hole".
 
 ### Rule 1.14 — American English spelling
+
 Use American spelling by default: `color` not `colour`, `fiber` not `fibre`. Keep
 **quoted text** (screen labels, log output, identifiers) exactly as-is — never
 "correct" a quoted string.
@@ -181,6 +195,7 @@ strings, log lines, file paths, or identifiers.
 ## Section 2 — Multi-word nouns (noun stacks)
 
 ### Rule 2.1 — Maximum three words in a multi-word noun
+
 Long strings of stacked nouns/adjectives are ambiguous because the reader must
 guess how the modifiers connect to the head noun (usually the last word). Keep
 multi-word nouns to **three words maximum**. Break longer ones apart with
@@ -196,6 +211,7 @@ handler" → "the handler that refreshes the user authentication token". This is
 frequent LLM habit — unstack it.
 
 ### Rule 2.2 — Long technical nouns: define once, then shorten
+
 When a real technical noun genuinely exceeds three words, write it **in full the
 first time**, then either:
 - **Shorter form / approved abbreviation** — introduce it in parentheses and reuse
@@ -215,10 +231,12 @@ undefined abbreviations. A comment full of unexplained initialisms is not readab
 ## Section 3 — Verbs
 
 ### Rule 3.1 — Use approved verb forms only
+
 Use the verb forms the dictionary allows for each verb (e.g., `remove / removes /
 removed / removed`).
 
 ### Rule 3.2 — Use only simple verb forms and tenses
+
 Permitted: **infinitive**, **imperative** (command), **simple present**, **simple
 past**, **simple future**, and **past participle as an adjective**.
 
@@ -229,11 +247,13 @@ present/past progressive (*is adjusting*), and other complex constructions.
 failed" — not "The build has been failing" or "We have been setting the flag".
 
 ### Rule 3.3 — Past participle as an adjective (not passive)
+
 Use a past participle before a noun, or after *be / become / stay*, to show a
 **condition** — this is not passive voice: "the disassembled unit", "when the unit
 is fully disassembled". Approved adjectives like *damaged*, *permitted* are fine.
 
 ### Rule 3.4 — No auxiliary verbs for complex constructions
+
 Drop `have`-based perfect tenses and passive auxiliary chains; rewrite in a simple
 tense or split the sentence.
 
@@ -242,6 +262,7 @@ tense or split the sentence.
 - Not: "The temperature must be adjusted." → "Adjust the temperature."
 
 ### Rule 3.5 — `-ing` form only as a technical noun or modifier
+
 Do not use `-ing` as a progressive verb. It is allowed only as a gerund/technical
 noun (`Cleaning`, `Troubleshooting`, `Packaging`) or as a modifier inside a
 technical noun (`grinding wheel`, `switching relay`, `air-conditioning system`).
@@ -254,6 +275,7 @@ technical noun (`grinding wheel`, `switching relay`, `air-conditioning system`).
 "Logging" / "Testing" are fine (technical nouns).
 
 ### Rule 3.6 — Use the active voice
+
 Always use the active voice. Passive is allowed **only in descriptive writing when
 the agent is unknown** ("During transmission, the data was corrupted"). Test for
 passive by asking "by whom/by what?" — if there's a `by <agent>`, make that agent
@@ -272,6 +294,7 @@ parser". In instructions, command directly: "Run the migration", not "The migrat
 should be run".
 
 ### Rule 3.7 — Describe an action with a verb, not a noun
+
 Verbs describe actions more clearly than nominalizations.
 
 - Not: "The ohmmeter gives an indication of 450 ohms." → "The ohmmeter shows 450 ohms."
@@ -287,6 +310,7 @@ input"; "before you deploy" over "prior to deployment". Cut nominalizations.
 ## Section 4 — Sentences
 
 ### Rule 4.1 — Write short and clear sentences
+
 Give accurate instructions and information in short, clear sentences.
 - **Instructions**: address the reader directly with the imperative. Break a
   compound instruction into numbered sub-steps.
@@ -302,6 +326,7 @@ behavior and measured results when evidence supports them. Do not invent values
 or causal explanations. State an expected benefit as a hypothesis if it is unverified.
 
 ### Rule 4.2 — Do not omit words or use contractions
+
 Every sentence keeps all its parts (subject, verb, nouns, articles). Do not drop
 words or use contractions to shorten text.
 
@@ -314,6 +339,7 @@ not found" is acceptable comment shorthand, but avoid dropping the subject where
 creates ambiguity, and avoid contractions in formal docs.
 
 ### Rule 4.3 — Use a vertical list for complex text
+
 When a sentence must include many items or actions, use a vertical list. Conventions:
 - End the lead-in with a colon (`:`).
 - Mark each item (dash, bullet, letter, or number).
@@ -329,6 +355,7 @@ sentences. Each bullet must read correctly when joined to the stem. This is exac
 how to format multi-step instructions and option lists.
 
 ### Rule 4.4 — Use connecting words and phrases
+
 Connect related sentences with approved connectors: `and`, `but`, `then`, `thus`,
 `as a result`, `at the same time`. Demonstratives (`this`, `these`) also link ideas.
 
@@ -339,6 +366,7 @@ Connect related sentences with approved connectors: `and`, `but`, `then`, `thus`
 sequence). Helps the reader follow reasoning in explanations and commit messages.
 
 ### Rule 4.5 — Use articles and demonstrative adjectives
+
 Put `the / a / an` or `this / these` before a noun when applicable; do not omit them
 to save space. Exceptions:
 - No article before general concepts / abstract qualities: "Solvents can cause
@@ -358,6 +386,7 @@ to save space. Exceptions:
 ## Section 5 — Procedural writing (instructions)
 
 ### Rule 5.1 — Short sentences: max 20 words
+
 Each instruction sentence has **20 words maximum**. Warnings and cautions obey this
 too. (Notes may go to 25 words — see 5.5.) Split a long instruction into two shorter
 sentences rather than exceeding the limit.
@@ -366,6 +395,7 @@ sentences rather than exceeding the limit.
 words. If a step runs long, split it.
 
 ### Rule 5.2 — One instruction per sentence
+
 Write only one instruction per sentence, unless two actions happen at the same time.
 Number or letter the steps to show sequence.
 
@@ -378,6 +408,7 @@ Number or letter the steps to show sequence.
 then Z" into one step — split them so each is separately checkable.
 
 ### Rule 5.3 — Use the imperative (command) form
+
 Start each instruction with the verb: "Set the switch to ON", "Remove the four
 bolts", "Install the new O-ring". Other structures cause ambiguity about whether/who/
 when.
@@ -391,6 +422,7 @@ when.
 would want to run the migration".
 
 ### Rule 5.4 — Condition first, then the command
+
 When the reader must know a condition before acting, state the condition first,
 then a comma, then the command.
 
@@ -404,6 +436,7 @@ Comma placement changes meaning — place it deliberately.
 it"; "When the build passes, merge the PR". Mirrors clean `if`-condition phrasing.
 
 ### Rule 5.5 — Notes give information, not instructions
+
 Here, "note" means an informational aside such as `NOTE:`, not an entire Obsidian note.
 An Obsidian note can contain both descriptions and procedures.
 
@@ -427,6 +460,7 @@ used here. This covers descriptions of a system/component and how it works, gene
 information (reports, README prose, design notes), and notes inside procedures.
 
 ### Rule 6.1 — Give information gradually
+
 Introduce information step by step, one subject per sentence. Dumping too much at
 once forces the reader to re-read. Build the picture sentence by sentence.
 
@@ -434,6 +468,7 @@ once forces the reader to re-read. Build the picture sentence by sentence.
 does, then the details. Don't front-load one sentence with five clauses.
 
 ### Rule 6.2 — Use key words and key phrases for structure
+
 Repeat the same key words/phrases to connect ideas across sentences (they act like
 traffic signs telling the reader what is new, different, or a result). **Do not
 change the terminology** mid-text — the same term keeps the text clear.
@@ -443,6 +478,7 @@ Don't alternate "request/call/invocation" for the same thing. Consistent keyword
 make docs skimmable.
 
 ### Rule 6.3 — Short sentences: max 25 words
+
 Descriptive text may go up to **25 words** per sentence (more than the 20-word
 procedural limit, because descriptions are inherently more complex). Split longer
 sentences.
@@ -458,6 +494,7 @@ sentences.
 two sentences.
 
 ### Rule 6.4 — Use paragraphs for related information
+
 Group related information in a paragraph that opens with a **topic sentence** stating
 what the paragraph is about; following sentences explain or expand it.
 
@@ -465,6 +502,7 @@ what the paragraph is about; following sentences explain or expand it.
 gist from the first sentence, like a good comment block or PR description.
 
 ### Rule 6.5 — One topic per paragraph
+
 Each paragraph covers exactly one topic. The topic sentences, read together, should
 form a usable outline of the whole text.
 
@@ -472,6 +510,7 @@ form a usable outline of the whole text.
 second topic, split it. This is the prose equivalent of single-responsibility.
 
 ### Rule 6.6 — Max six sentences per paragraph
+
 Keep paragraphs to **six sentences or fewer**; split longer ones. Short paragraphs
 hold attention and give structure.
 
@@ -487,6 +526,7 @@ The signal-word taxonomy comes from aerospace/defense specs, but the *structure*
 maps directly to warnings in software docs and destructive-operation prompts.
 
 ### Rule 7.1 — Signal the level of risk with a word
+
 Put a signal word first so the reader instantly sees the risk level:
 - **WARNING** — risk of injury or death (to people).
 - **CAUTION** — risk of damage to objects/equipment/data.
@@ -502,6 +542,7 @@ For example: "**CAUTION:** This command permanently deletes the dataset."
 State the actual consequence before the risky action.
 
 ### Rule 7.2 — Start with a clear command or condition
+
 Begin a safety instruction with a precise command ("DO NOT SWALLOW THE SOLVENT") or,
 when the reader must know a precondition first, with the condition ("WHILE YOU USE
 THE SPRAY PAINT, POINT THE SPRAY AWAY FROM YOUR FACE").
@@ -511,6 +552,7 @@ production." or "Before you force-push, confirm no one else has pushed." Not a v
 preamble.
 
 ### Rule 7.3 — Explain the risk or possible result
+
 Always tell the reader what happens if they do not obey. A specific, named
 consequence makes people take care.
 
@@ -526,6 +568,7 @@ incomplete.
 ## Section 8 — Punctuation and word count
 
 ### Rule 8.1 — All standard punctuation except the semicolon
+
 Use any standard English punctuation mark **except the semicolon (`;`)**. The
 semicolon encourages very long sentences and is easy to misuse. Instead, write two
 separate sentences.
@@ -537,6 +580,7 @@ separate sentences.
 clearer than one semicolon-joined sentence.
 
 ### Rule 8.2 — Hyphens connect directly related words
+
 Use a hyphen to bind words that work together as one unit: compound adjectives
 before a noun (`low-altitude flight`, `high-pressure chamber`, `read-only cache`),
 two-word numbers/fractions (`forty-seven`, `three-sixteenths`), letter/number +
@@ -549,6 +593,7 @@ separates ideas or shows a range).
 `well-defined interface`). Don't confuse hyphens with em-dashes.
 
 ### Rule 8.3 — Parentheses: approved uses
+
 Use parentheses to: reference an illustration/section, give an identifying
 number/letter, mark work-step numbers, introduce an abbreviation, show singular/
 plural at once `test(s)`, explain a word or phrase, or offer an alternative.
@@ -557,15 +602,18 @@ plural at once `test(s)`, explain a word or phrase, or offer an alternative.
 first-use acronym expansion — not to bury essential information.
 
 ### Rule 8.4 — In a vertical list, the colon ends a sentence (word count)
+
 A colon that introduces a vertical list counts like a period. So the stem obeys the
 sentence limit (≤ 20 words procedural / ≤ 25 descriptive), and **each list item is
 counted as its own new sentence** under the same limits.
 
 ### Rule 8.5 — Parenthetical text counts as one word
+
 When measuring sentence length, everything inside parentheses counts as **one word**
 of the outer sentence (though it is also its own separate sentence to be checked).
 
 ### Rule 8.6 — Count these as one word each
+
 Count as a single word: a number; a number with its unit (`10 mA`); an abbreviation/
 acronym/initialism (`NASA`, `VPN`, `a.m.`); an alphanumeric identifier (`No. 1`,
 `36L7`); quoted text (`"Service Overview"`, a formula); a title/heading/placard/
@@ -577,6 +625,7 @@ transferable idea: identifiers, quoted strings, and proper nouns are atomic — 
 reword or split them.
 
 ### Rule 8.7 — Hyphenated words count as one word
+
 A hyphenated group acting as one adjective/term counts as a single word
 (`soap-and-water solution` = one word; `trial-and-error method` = one word).
 
@@ -585,6 +634,7 @@ A hyphenated group acting as one adjective/term counts as a single word
 ## Section 9 — Writing practices
 
 ### Rule 9.1 — Rewrite the construction when a word swap isn't enough
+
 When you replace an unapproved word, sometimes a same-part-of-speech substitute
 exists (a clean word-for-word swap: `acceptable` → `permitted`). When it doesn't —
 because the meaning would change, the swap reads as nonsense, or the word isn't in
@@ -598,6 +648,7 @@ sentence rather than forcing an awkward substitution. Preserve meaning first, th
 simplify.
 
 ### Rule 9.2 — Use each word with its correct meaning and part of speech
+
 Many words have one narrow approved meaning. Use the sense that fits the context,
 and use the word only as its correct part of speech.
 
@@ -613,6 +664,7 @@ and use the word only as its correct part of speech.
 word into a second sense or a different part of speech within technical text.
 
 ### Rule 9.3 — Do not create phrasal verbs
+
 A verb + preposition often forms a phrasal verb whose meaning differs from its
 parts, which is ambiguous. Replace it with a single precise verb.
 
@@ -627,6 +679,7 @@ over "turn off" (when about state), "investigate" over "look into". Reduces
 ambiguity for global readers.
 
 ### Rule 9.4 — Use a consistent style and terminology
+
 Reuse the **same wording for the same action** and the same noun for the same item
 every time. Don't alternate "main body / body / body assembly" for one part, or
 "torque" and "torque-tighten" for one action. Consistent phrasing lets the reader

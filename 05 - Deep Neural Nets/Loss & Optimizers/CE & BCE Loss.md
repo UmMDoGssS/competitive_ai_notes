@@ -3,14 +3,17 @@ tags: [Method]
 ---
 
 # 01. Overview
+
 Categorical cross-entropy (CE) uses softmax for mutually exclusive classes. Binary cross-entropy (BCE) uses sigmoid for one binary outcome or for multiple labels that can occur together. A two-class problem can use either two CE logits or one BCE logit.
 
 # 02. Theory
 
 ## Objectives
+
 Train the model to match the target class distribution with CE. For a hard target, this means assigning high probability to the correct class. With BCE, train each output to predict its own binary outcome.
 
 ## Foundation
+
 Let $cal(B)$ be a nonempty batch with size $abs(cal(B))$. Let $m$ be the number of classes for CE or the number of binary outputs for BCE. Assume $m >= 2$ for CE and $m >= 1$ for BCE.
 
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]]. Sample index $i$ and output index $j$ start at one in the formulas. Use natural logarithms.
@@ -29,6 +32,7 @@ A logit is a raw model score. For CE, apply softmax over the classes in each sam
 ## Formula
 
 ### CE
+
 For one sample and for a batch, respectively:
 $$
 cal(L)_"CE"(vb(z), vb(y)) &:= -sum_(j=1)^m vb(y)_j log(vb(hat(y))_j) \
@@ -43,6 +47,7 @@ pdv(cal(L)_"CE", vb(Z)_(i,j)) &= 1/abs(cal(B)) (vb(hat(Y))_(i,j) - vb(Y)_(i,j))
 $$
 
 ### BCE
+
 For one binary output, let $z$ be the logit and $y$ the target. The sigmoid $sigma$ gives the predicted probability $hat(y) := sigma(z)$ of the positive outcome. The loss term is:
 $$
 cal(L)_"BCE"(z, y) := -y log(hat(y)) - (1 - y) log(1 - hat(y))
@@ -61,6 +66,7 @@ $$
 # 03. Practical
 
 ## Contracts
+
 For batches with one row per sample, PyTorch expects floating-point logits:
 
 | PyTorch loss           | Logit shape        | Target shape and type                                                                                   |
@@ -97,8 +103,8 @@ CE: 1.039721, gradient: [[-0.375, 0.375], [0.25, -0.25]]
 BCE: 1.039721, gradient: [[0.375], [-0.25]]
 ```
 
-
 ## Limitations
+
 - Pass raw logits to both criteria. Applying softmax or sigmoid first changes the loss. The criteria combine the probability transform with the loss for numerical stability.
 - Check the range and row sums of CE probability targets. PyTorch does not validate these constraints.
 - If the model emits one logit per mutually exclusive class, use CE to model one distribution. Separate BCE outputs do not enforce a single class choice.
@@ -139,6 +145,7 @@ For imbalanced binary targets, count negatives and positives on the training spl
 | BCE `pos_weight`          | Start without positive reweighting.                         | Try a value above `1` when missed positives cost more. Check recall and precision.  |
 
 # 04. References
+
 - [[Vectors & Matrices]] and [[Derivatives & Gradients]]
 - [[Sigmoid & Softmax]] and [[Entropy & KL Divergence]]
 - [Müller et al. (2019), “When does label smoothing help?”](https://papers.neurips.cc/paper_files/paper/2019/hash/f1748d6b0fd9d439f71450117eba2725-Abstract.html)

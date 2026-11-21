@@ -3,11 +3,13 @@ tags: [Method]
 ---
 
 # 01. Overview
+
 Max pooling takes the largest value in each window. Average pooling takes the mean. Neither learns weights or mixes channels.
 
 # 02. Theory
 
 ## Foundation
+
 Use a channels-first layout with one pooled axis. Let $abs(cal(B))$ be the batch size and $c$ the channel count.
 Let $l_"in"$ and $l_"out"$ be the input and output lengths on the pooled axis.
 Sample index $a$, channel index $j$, input position $t$, and output position $u$ start at zero.
@@ -21,11 +23,13 @@ For fixed pooling, $k$ and $s$ are the kernel size and stride, both positive int
 The set $cal(W)_u$ contains the input positions for output position $u$, from $b_u$ inclusive to $e_u$ exclusive.
 
 ## Assumptions
+
 Pooling assumes nearby feature values within a channel are related. A local maximum or mean summarizes those values when their exact positions are less important.
 
 ## Formula
 
 ### Forward pass
+
 For fixed pooling, use no padding, unit dilation, and floor mode. The stride spaces the window starts:
 $$
 b_u &:= s u \
@@ -48,6 +52,7 @@ vb(Y)_(a,j,u) := cases(
 $$
 
 ### Output shape
+
 Fixed pooling counts the windows that fit. The input length $l_"in"$ must be at least $k$.
 $$
 l_"out" := floor(frac(l_"in" - k, s)) + 1
@@ -60,9 +65,11 @@ For 2D pooling, apply the window bounds and output-size rules separately to heig
 # 03. Practical
 
 ## Contracts
+
 PyTorch's 1D layers take `(batch, channels, length)` or `(channels, length)`. Pooling changes only the length.
 
 ## Example
+
 ```py
 import torch
 from torch import nn
@@ -90,5 +97,6 @@ These settings apply to PyTorch's fixed and adaptive 1D pooling layers.
 | `output_size` | Output length for adaptive pooling.           | --                          | --                    |
 
 # 04. References
+
 - [[Convolution Layer]]
 - PyTorch: [`MaxPool1d`](https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool1d.html), [`AvgPool1d`](https://docs.pytorch.org/docs/stable/generated/torch.nn.AvgPool1d.html), [`AdaptiveMaxPool1d`](https://docs.pytorch.org/docs/stable/generated/torch.nn.AdaptiveMaxPool1d.html), [`AdaptiveAvgPool1d`](https://docs.pytorch.org/docs/stable/generated/torch.nn.AdaptiveAvgPool1d.html).

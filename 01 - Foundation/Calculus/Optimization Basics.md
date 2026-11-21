@@ -3,11 +3,13 @@ tags: [Theory]
 ---
 
 # 01. Overview
+
 Minima and convexity used in model training. The theory behind how optimization works.
 
 # 02. Theory
 
 ## Definition
+
 Flatten parameters into $vb(Theta) in RR^d$. Training minimizes a scalar loss $cal(L)(vb(Theta))$.
 
 | Term | Meaning |
@@ -25,6 +27,7 @@ An interior differentiable local minimum is stationary. A stationary point can a
 ## Properties
 
 ### Convexity and curvature
+
 A set $cal(C)$ is convex if, for all $vb(x), vb(y) in cal(C)$ and $t in [0,1]$:
 $$
 t vb(x) + (1-t) vb(y) in cal(C)
@@ -47,6 +50,7 @@ Positive definite requires strict inequality for every nonzero $vb(v)$.
 At a stationary point, a positive definite Hessian gives a strict local minimum.
 
 ### Stochastic gradients
+
 For per-example losses $cal(L)_i$ and a uniformly sampled batch $cal(B) subset.eq {1, dots, n}$ of fixed positive size:
 $$
 cal(L) &:= 1/n sum_(i=1)^n cal(L)_i \
@@ -56,5 +60,6 @@ $$
 The expectation holds at fixed parameters. A batch update can increase the full loss, even when its gradient estimate is unbiased.
 
 # 03. References
+
 - [[Derivatives & Gradients]]
 - [Goodfellow, Bengio, and Courville, *Deep Learning*, §4.3](https://www.deeplearningbook.org/contents/numerical.html) and [§8.1](https://www.deeplearningbook.org/contents/optimization.html).

@@ -3,12 +3,14 @@ tags: [Method]
 ---
 
 # 01. Overview
+
 A linear layer learns weighted sums of input features and an optional additive bias. It is also called a dense or fully connected layer.
 With bias, the transformation is affine rather than strictly linear. The layer does not include an activation function.
 
 # 02. Theory
 
 ## Foundation
+
 Let $n$ be the input width, $m$ the output width, and $abs(cal(B))$ the batch size. Assume positive integer widths and batch size.
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]].
 
@@ -24,11 +26,13 @@ Mathematical indices start at one. Index $i$ selects an output component, $j$ an
 For example, $vb(W)_(i,j)$ is a scalar weight, and $vb(X)_(r,j)$ is a scalar input feature.
 
 ## Assumptions
+
 Assumes the data can be predicted using a linear transformation. However when many linear layers are put together in series with activation functions between them, the model may learn non linear relationships.
 
 ## Formula
 
 ### Forward pass
+
 For one input:
 $$
 vb(y) &:= f(vb(x)) = vb(W) vb(x) + vb(b) \
@@ -44,6 +48,7 @@ The outer product adds the same bias vector to every output row. PyTorch perform
 The layer has $m times n + m$ learned scalar parameters with bias, or $m times n$ without bias.
 
 ### Backward pass
+
 The layer has no independent loss function. Its gradients come from a scalar loss $cal(L)$ in the surrounding model.
 Define the upstream gradient:
 $$
@@ -61,6 +66,7 @@ If `bias=False`, omit the bias terms and bias gradient.
 # 03. Practical
 
 ## Contracts
+
 `nn.Linear(in_features=in_dim, out_features=out_dim)` transforms only the last input dimension. It preserves all leading dimensions and does not flatten the input.
 
 | Input                  | Output                  | Interpretation                                   |
@@ -76,6 +82,7 @@ If `bias=False`, omit the bias terms and bias gradient.
 - Outputs are unrestricted real values, not probabilities.
 
 ## Example
+
 ```py
 import torch
 from torch import nn
@@ -147,6 +154,7 @@ These defaults apply to PyTorch `nn.Linear`.
 | `device`      | Omit it to use the current default device. | Set it explicitly to construct the layer on the input device, such as `"cuda:0"`. |
 
 # 04. References
+
 - [PyTorch API: `torch.nn.Linear`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) — shapes, constructor settings, learned state, and initialization.
 - [[Vectors & Matrices]] — matrix products and row-batch orientation.
 - [[ReLU Family]] — hidden-layer nonlinearities.

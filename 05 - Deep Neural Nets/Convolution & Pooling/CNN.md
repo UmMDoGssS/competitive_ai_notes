@@ -53,6 +53,7 @@ Set `kernel_size=3`, `stride=1`, `padding=1`, and `dilation=1` for both convolut
 Disable the bias in both convolutions. BatchNorm centers each channel during training, which cancels a constant convolution bias. BatchNorm also has its own learned offset.
 
 ### Full architecture
+
 For a simple classification task, start with 3–4 stages. In each stage, the convolution block sets the channel count and preserves both spatial axes. To preserve an axis, use an odd kernel size $k$, stride $1$, dilation $1$, and padding $floor(frac(k, 2))$. Common `(kernel_size, stride, padding)` settings are `(3, 1, 1)` and `(5, 1, 2)`.
 
 After each block, apply [[MaxPool & AvgPool Layers|max pooling]] with `MaxPool2d(2)` (`kernel_size=2` and `stride=2`). With no padding and the default floor mode, it halves each axis and rounds down. It does not change the channel count.
