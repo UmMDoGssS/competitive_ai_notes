@@ -9,8 +9,13 @@ Max pooling takes the largest value in each window. Average pooling takes the me
 
 ## Foundation
 Use a channels-first layout with one pooled axis. Let $abs(cal(B))$ be the batch size and $c$ the channel count.
-Let $vb(X)$ and $vb(Y)$ be the input and output tensors, with lengths $l_"in"$ and $l_"out"$ on the pooled axis.
+Let $l_"in"$ and $l_"out"$ be the input and output lengths on the pooled axis.
 Sample index $a$, channel index $j$, input position $t$, and output position $u$ start at zero.
+
+| Object  | Shape                       | Meaning      |
+| ------- | --------------------------- | ------------ |
+| $vb(X)$ | $(abs(cal(B)), c, l_"in")$  | Input batch  |
+| $vb(Y)$ | $(abs(cal(B)), c, l_"out")$ | Output batch |
 
 For fixed pooling, $k$ and $s$ are the kernel size and stride, both positive integers.
 The set $cal(W)_u$ contains the input positions for output position $u$, from $b_u$ inclusive to $e_u$ exclusive.
