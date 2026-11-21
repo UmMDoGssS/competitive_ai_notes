@@ -128,13 +128,23 @@ tensor([[-1.5000, -2.5000],
 
 ## Parameters
 
-| **Parameter**        | **Effect**                                                 | **Default**                                              |
-| -------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
-| `in_features` ($n$)  | Sets the input width. Must match the last input dimension. | Required                                                 |
-| `out_features` ($m$) | Sets the output width.                                     | Required                                                 |
-| `bias`               | Enables a learned additive bias.                           | `True`                                                   |
-| `device`             | Selects the parameter device at construction.              | `None`: current default device. Set to GPU with `"cuda"` |
-| `dtype`              | Selects the parameter dtype at construction.               | `None`: current default floating-point dtype             |
+### Library defaults
+
+These defaults apply to PyTorch `nn.Linear`.
+
+| **Parameter**        | **Effect**                                                 | **Library default**                           |
+| -------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| `in_features` ($n$)  | Required input width. Must match the last input dimension. | --                                            |
+| `out_features` ($m$) | Required output width.                                     | --                                            |
+| `bias`               | Enables a learned additive bias.                           | `True`                                        |
+| `device`             | Selects the parameter device at construction.              | `None` (current default device)               |
+| `dtype`              | Selects the parameter dtype at construction.               | `None` (current default floating-point dtype) |
+
+### Common parameters
+
+| **Parameter** | **Starting point**                        | **When to change it**                                                             |
+| ------------- | ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `device`      | Omit it to use the current default device. | Set it explicitly to construct the layer on the input device, such as `"cuda:0"`. |
 
 # 04. References
 - [PyTorch API: `torch.nn.Linear`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) — shapes, constructor settings, learned state, and initialization.

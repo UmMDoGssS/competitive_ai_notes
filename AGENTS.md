@@ -42,6 +42,12 @@ Follow these structural rules:
 
 The copies in [`.agents/templates`](.agents/templates/) are agent guides: their comments explain what belongs in each section and should not be copied into notes. The copies in [`99 - Meta/Templates`](99%20-%20Meta/Templates/) are comment-free Obsidian templates for writing. When changing a template's structure, keep the headings and frontmatter aligned between both copies.
 
+### Method parameter tables
+
+- Under **Parameters**, use **Library defaults** to show what the named library API uses when an argument is omitted. Note the version when it affects the defaults. Write plain -- (two hyphens, no backticks) in the **Library default** column for required arguments with no default. Use `None` only when it is an actual API value.
+- Add a **User defaults** column only if the table has a useful starting value or combination. Label settings that go together and state any conditions. In that column, write plain -- for required arguments or when no override is recommended because the choice depends on the task or the library default is sufficient.
+- Use **Common parameters** when there is useful advice on when to change settings. Keep search strategy, parameter interactions, and validation in **Tuning**.
+
 ## Mathematical notation
 
 Apply these conventions to math authored or adapted for knowledge notes. Preserve mathematical meaning, assumptions, and actual object shapes. Normalize source notation in explanations and adapted equations. Preserve original symbols only in explicitly identified verbatim quotations, with a notation mapping when needed. Do not rename code identifiers to match mathematical symbols.

@@ -28,9 +28,17 @@ tags: [Method]
 
 ## Parameters
 
-| **Parameter** | **Effect** | **Default** |
-| ------------- | ---------- | ----------- |
-| …             | …          | …           |
+### Library defaults
+
+| **Parameter** | **Effect** | **Library default** | **User defaults** |
+| ------------- | ---------- | ------------------- | ----------------- |
+| …             | …          | …                   | …                 |
+
+### Common parameters
+
+| **Parameter** | **Starting point** | **When to change it** |
+| ------------- | ------------------ | --------------------- |
+| …             | …                  | …                     |
 
 ## Tuning
 

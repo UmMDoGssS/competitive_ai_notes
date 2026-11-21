@@ -81,9 +81,19 @@ MAE: 1.25, gradient: [[0.0, 0.25], [0.25, -0.25]]
 
 ## Parameters
 
-| **Parameter** | **Effect**                                                                                                           | **Default** |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `reduction`   | `"mean"`: mean over all elements. `"sum"`: sum over all elements. `"none"`: elementwise losses with the input shape. | `"mean"`    |
+### Library defaults
+
+This default applies to both PyTorch `nn.MSELoss` and `nn.L1Loss`.
+
+| **Parameter** | **Effect**                                                                                                          | **Library default** |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `reduction`   | `"mean"`: mean over all elements. `"sum"`: sum over all elements. `"none"`: elementwise losses with the input shape. | `"mean"`            |
+
+### Common parameters
+
+| **Parameter** | **Starting point**                       | **When to change it**                                               |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------- |
+| `reduction`   | `"mean"` for a scalar training loss.     | Use `"none"` to inspect validation errors separately for each output. |
 
 # 04. References
 - [[Vectors & Matrices]] and [[Derivatives & Gradients]]

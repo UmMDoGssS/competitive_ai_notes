@@ -256,38 +256,50 @@ class MyModel(nn.Module):
 
 ## Parameters
 
-### LeakyReLU
+### Library defaults
 
-| **Parameter**              | **Effect**                             | **PyTorch defaults** |
-| -------------------------- | -------------------------------------- | -------------------- |
-| `negative_slope` ($alpha$) | Sets the slope for the negative inputs | `0.01`               |
+These defaults apply to the PyTorch `torch.nn` modules below.
 
-### PReLU
+#### LeakyReLU
 
-| **Parameter**    | **Effect**                                     | **Pytorch defaults** |
-| ---------------- | ---------------------------------------------- | -------------------- |
-| `num_parameters` | Uses one shared slope or one slope per channel | `1`                  |
-| `init` ($w_0$)   | Initializes the learned slope                  | `0.25`               |
-PReLU uses one shared slope or one per channel. PyTorch treats dimension 1 as channels for inputs with at least two dimensions.
+| **Parameter**             | **Effect**                      | **Library default** |
+| ------------------------- | ------------------------------- | ------------------- |
+| `negative_slope` ($alpha$) | Sets the slope for negative inputs. | `0.01`          |
 
-### RReLU
+#### PReLU
 
-| **Parameter** | **Effect**        | **PyTorch defaults**           |
-| ------------- | ----------------- | ------------------------------ |
+| **Parameter**    | **Effect**                                      | **Library default** |
+| ---------------- | ----------------------------------------------- | ------------------- |
+| `num_parameters` | Uses one shared slope or one slope per channel. | `1`                 |
+| `init` ($w_0$)   | Sets the initial value of each learned slope.   | `0.25`              |
+
+PyTorch treats dimension 1 as channels for inputs with at least two dimensions.
+
+#### RReLU
+
+| **Parameter** | **Effect**        | **Library default**           |
+| ------------- | ----------------- | ----------------------------- |
 | `lower` ($l$) | Lower slope bound | `0.125` ($1 / 8$)              |
 | `upper` ($u$) | Upper slope bound | `0.3333333333333333` ($1 / 3$) |
 
-### GELU
+#### GELU
 
-| **Parameter** | **Effect**                              | **Pytorch defaults** |
-| ------------- | --------------------------------------- | -------------------- |
-| `approximate` | Selects the exact or tanh approximation | `"none"`             |
+| **Parameter** | **Effect**                                             | **Library default** |
+| ------------- | ------------------------------------------------------ | ------------------- |
+| `approximate` | `"none"` uses exact GELU. `"tanh"` uses an approximation. | `"none"`            |
 
-### ELU
+#### ELU
 
-| **Parameter** | **Effect**                         | **PyTorch default** |
-| ------------- | ---------------------------------- | ------------------- |
-| `alpha`       | Sets the negative saturation value | `1.0`               |
+| **Parameter** | **Effect**                                        | **Library default** |
+| ------------- | ------------------------------------------------- | ------------------- |
+| `alpha`       | Sets the negative saturation limit to $-alpha$.   | `1.0`               |
+
+### Common parameters
+
+| **Parameter**            | **Starting point**      | **When to change it**                                                 |
+| ------------------------ | ----------------------- | --------------------------------------------------------------------- |
+| PReLU `num_parameters`  | `1` for a shared slope. | Set it to the channel count if each channel needs its own learned slope. |
+| GELU `approximate`       | `"none"` for exact GELU. | Use `"tanh"` when reproducing a model that used the tanh approximation. |
 
 # 04. References
 - [He et al. (2015), “Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification”](https://arxiv.org/abs/1502.01852)

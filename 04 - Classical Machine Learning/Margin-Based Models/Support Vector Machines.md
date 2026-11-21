@@ -174,20 +174,34 @@ For multiclass tasks, `SVC` trains one-versus-one classifiers. Its default `deci
 
 ## Parameters
 
-| **Parameter** | **Effect** | **Default** |
-| ------------- | ---------- | ----------- |
-| `kernel` | Selects the similarity and feature space. | `"rbf"` |
-| `C` | Positive penalty multiplier for margin violations. | `1.0` |
-| `gamma` | Controls RBF locality and polynomial scaling. | `"scale"` |
-| `degree` | Polynomial degree only. | `3` |
-| `coef0` | Polynomial offset. | `0.0` |
-| `class_weight` | Multiplies `C` separately for each class. | `None` |
+### Library defaults
+
+These defaults apply to scikit-learn `SVC`.
+
+Compare the **Linear** and **RBF** starting grids from the example. Use `gamma` only in the RBF grid.
+
+| **Parameter**  | **Effect**                                           | **Library default**                                                           | **User defaults**                      |
+| -------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
+| `kernel`       | Selects the similarity and feature space.            | `"rbf"`                                                                       | Linear: `"linear"`. RBF: `"rbf"`.      |
+| `C`            | Positive penalty multiplier for margin violations.   | `1.0`                                                                         | Both: `0.1`, `1`, `10`                 |
+| `gamma`        | Kernel coefficient for RBF, polynomial, and sigmoid. | `"scale"` (uses feature count and variance after training-data preprocessing) | RBF: `"scale"`, `0.001`, `0.01`, `0.1` |
+| `degree`       | Degree of the polynomial kernel.                     | `3`                                                                           | --                                     |
+| `coef0`        | Offset in the polynomial and sigmoid kernels.        | `0.0`                                                                         | --                                     |
+| `class_weight` | Multiplies `C` separately for each class.            | `None` (all classes have weight `1`)                                          | Imbalanced classes: `"balanced"`       |
+
+### Common parameters
+
+| **Parameter**  | **Starting point**                          | **When to change it**                                                   |
+| -------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
+| `kernel`       | Compare `"linear"` and `"rbf"`.              | Prefer the linear kernel if RBF does not improve validation enough to justify its cost. |
+| `C`            | Use the starting grid for either kernel.   | Try smaller values for stronger regularization if the model overfits.   |
+| `gamma`        | Try `"scale"` for RBF after scaling inputs.  | Compare numeric values when RBF fits too locally or misses local patterns. |
+| `class_weight` | Start with `None`.                          | For imbalanced classes, compare `"balanced"` using a suitable metric instead of accuracy alone. |
 
 ## Tuning
 
-- Search `C` and `gamma` on logarithmic grids, then refine promising regions. `gamma="scale"` uses the variance of the training inputs after preprocessing.
+- For RBF, search `C` and numeric `gamma` together on logarithmic grids, then refine promising regions. Fit preprocessing within each fold.
 - If the best value lies at a grid boundary, expand that side of the grid using validation results.
-- For imbalanced classes, consider `class_weight="balanced"` and a suitable metric instead of accuracy alone.
 - In `SVR`, tune `epsilon` with `C` and the kernel parameters. Its meaning depends on the target scale.
 
 # 04. References

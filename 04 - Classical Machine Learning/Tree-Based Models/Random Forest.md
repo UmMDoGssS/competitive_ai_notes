@@ -96,25 +96,38 @@ The default OOB score is accuracy for classification and the coefficient of dete
 
 ## Parameters
 
-Defaults below apply to scikit-learn 1.9 forests for single-output tasks.
+### Library defaults
 
-| **Parameter**              | **Effect**                                                                         | **Default**                                            |
-| -------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `n_estimators`             | Number of trees. Positive integer.                                                 | `100`                                                  |
-| `max_features`             | Features considered per split. More features can increase tree correlation.        | Classifier: `"sqrt"`. Regressor: `1.0` (all features). |
-| `max_depth`                | Maximum tree depth. `None` allows unrestricted depth.                              | `None`                                                 |
-| `min_samples_leaf`         | Minimum leaf size. Positive integer or fraction in `(0, 1)`.                       | `1`                                                    |
-| `bootstrap`, `max_samples` | Sample rows with replacement. `max_samples` sets the draw size when bootstrapping. | `True`, `None` (full training size)                    |
-| `oob_score`                | Evaluate predictions from trees that excluded each row. Requires bootstrapping.    | `False`                                                |
-| `criterion`                | Split objective.                                                                   | Classifier: `"gini"`. Regressor: `"squared_error"`.    |
-| `class_weight`             | Classifier-only class weighting, including `"balanced"`.                           | `None`                                                 |
-| `n_jobs`                   | Parallel workers. `-1` uses all processors.                                        | `None` (one, unless a parallel backend overrides it)   |
+These defaults apply to scikit-learn 1.9 `RandomForestClassifier` and `RandomForestRegressor` for single-output tasks.
+
+Start with the **Baseline** settings together. Add out-of-bag (OOB) scoring if you want that diagnostic. Keep bootstrapping enabled for OOB scoring.
+
+| **Parameter**      | **Effect**                                                                      | **Library default**                                   | **User defaults**                  |
+| ------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------- |
+| `n_estimators`     | Number of trees. Positive integer.                                              | `100`                                                 | Baseline: `300`                    |
+| `max_features`     | Features considered per split. More features can increase tree correlation.     | Classifier: `"sqrt"`. Regressor: `1.0` (all features). | --                                 |
+| `max_depth`        | Maximum tree depth.                                                             | `None` (no depth limit)                               | --                                 |
+| `min_samples_leaf` | Minimum leaf size. Positive integer or fraction in `(0, 1)`.                     | `1`                                                   | Baseline: `2`                      |
+| `bootstrap`        | Samples rows with replacement for each tree.                                    | `True`                                                | --                                 |
+| `max_samples`      | Number or fraction of rows drawn per tree when bootstrapping.                     | `None` (full training set size)                       | --                                 |
+| `oob_score`        | Scores predictions from trees that excluded each row. Requires bootstrapping.   | `False`                                               | OOB diagnostic: `True`             |
+| `criterion`        | Split objective.                                                                | Classifier: `"gini"`. Regressor: `"squared_error"`.    | --                                 |
+| `class_weight`     | Classifier-only class weighting.                                                | `None` (no class weighting)                          | Imbalanced classes: `"balanced"`   |
+| `n_jobs`           | Number of parallel workers. `-1` uses all processors.                            | `None` (one, unless a parallel backend overrides it)  | --                                 |
+
+### Common parameters
+
+| **Parameter**      | **Starting point**                       | **When to change it**                                                     |
+| ------------------ | ---------------------------------------- | ------------------------------------------------------------------------- |
+| `n_estimators`     | Baseline                                | Increase if the validation metric still improves within the runtime budget. |
+| `min_samples_leaf` | Baseline                                | Increase if small leaves overfit. Decrease if the model underfits.          |
+| `class_weight`     | No class weighting                      | For imbalanced classes, compare the weighted preset using a suitable metric. |
 
 ## Tuning
 
-- Start with a few hundred trees. Increase `n_estimators` until the validation metric stabilizes within the runtime budget.
-- Tune `max_features`, `min_samples_leaf`, and `max_depth` first. Smaller leaves and deeper trees fit finer patterns but can overfit.
-- If classes are imbalanced, consider class weights and a suitable metric. Weights can change probability calibration.
+- Compare the validation metric and runtime as you add trees. Stop when the metric stabilizes or the model reaches the runtime budget.
+- With the number of trees fixed, tune `max_features`, `min_samples_leaf`, and `max_depth`. Smaller leaves and deeper trees fit finer patterns but can overfit.
+- Class weights can change probability calibration. Check calibration if the task uses predicted probabilities.
 - Use group-aware or time-aware validation when rows are dependent. Do not tune on the final test split.
 
 # 04. References

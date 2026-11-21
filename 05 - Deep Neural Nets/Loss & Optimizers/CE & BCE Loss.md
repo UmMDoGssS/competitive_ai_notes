@@ -105,22 +105,38 @@ BCE: 1.039721, gradient: [[0.375], [-0.25]]
 
 ## Parameters
 
-### CE
+### Library defaults
 
-| **Parameter**     | **Effect** | **PyTorch default** |
-| ----------------- | ---------- | ------------------- |
-| `reduction`       | `"mean"` averages sample losses. `"sum"` adds them. `"none"` keeps each sample loss for inspection or custom reduction. | `"mean"` |
-| `weight`          | Sets one weight per class. Increase a class weight relative to the others to give that class more influence, for example when it is underrepresented. | `None` |
-| `ignore_index`    | Excludes samples with this class-index target from the loss and mean. Use it for padding or unlabeled positions, not with probability targets. | `-100` |
-| `label_smoothing` | Mixes each target with a uniform class distribution. The mixing amount must be in `[0, 1]`. This reduces the incentive for overconfident predictions and can improve generalization. | `0.0` |
+These defaults apply to PyTorch `nn.CrossEntropyLoss` (CE) and `nn.BCEWithLogitsLoss` (BCE).
 
-### BCE
+#### CE
 
-| **Parameter** | **Effect**                                                                                                                                                | **PyTorch default** |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `reduction`   | `"mean"` averages the binary loss terms. `"sum"` adds them. `"none"` keeps each term for inspection, masking, or custom reduction.                        | `"mean"`            |
-| `weight`      | Scales both the positive and negative parts of each loss term. Use it to give selected samples or outputs more or less influence.                         | `None`              |
-| `pos_weight`  | Scales only the positive part of each loss term. A value above one makes missed positives more costly and can improve recall at the expense of precision. | `None`              |
+| **Parameter**     | **Effect**                                                                                                   | **Library default**    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------- |
+| `reduction`       | `"mean"` averages losses with the applicable weights and exclusions. `"sum"` adds them. `"none"` keeps them separate. | `"mean"`               |
+| `weight`          | Sets one weight per class.                                                                                    | `None` (no weighting)  |
+| `ignore_index`    | Excludes positions with this target from the loss and mean. Applies only to class-index targets.              | `-100`                 |
+| `label_smoothing` | Mixes targets with a uniform class distribution. The mixing amount must be in `[0, 1]`.                       | `0.0` (no smoothing)   |
+
+#### BCE
+
+For imbalanced binary targets, count negatives and positives on the training split. Try the ratio below as a weight tensor if both classes are present.
+
+| **Parameter** | **Effect**                                                                          | **Library default**              | **User defaults**                        |
+| ------------- | ----------------------------------------------------------------------------------- | -------------------------------- | ---------------------------------------- |
+| `reduction`   | `"mean"` averages the binary loss terms. `"sum"` adds them. `"none"` keeps each term. | `"mean"`                         | --                                       |
+| `weight`      | Scales both parts of each loss term for a selected sample or output.                  | `None` (no element weighting)    | --                                       |
+| `pos_weight`  | Scales only the positive part of each loss term.                                     | `None` (no positive reweighting) | Negative count divided by positive count |
+
+### Common parameters
+
+| **Parameter**             | **Starting point**                                          | **When to change it**                                                               |
+| ------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| CE and BCE `reduction`    | `"mean"` for a scalar loss.                                 | Use `"none"` to inspect individual losses, apply a mask, or compute a custom mean.   |
+| CE `weight`               | Start without class weights.                                | Increase a class's relative weight if that class needs more influence.              |
+| CE `ignore_index`         | Use `-100` for ignored positions with class-index targets.  | Set it to the sentinel used for padding or unlabeled positions if it differs.       |
+| CE `label_smoothing`      | `0.0` for unsmoothed targets.                               | Compare a small positive value if predictions are overconfident. Check validation.  |
+| BCE `pos_weight`          | Start without positive reweighting.                         | Try a value above `1` when missed positives cost more. Check recall and precision.  |
 
 # 04. References
 - [[Vectors & Matrices]] and [[Derivatives & Gradients]]

@@ -122,24 +122,40 @@ Set `early_stopping_rounds` in the estimator constructor. It stops after that ma
 
 ## Parameters
 
-These are effective defaults for XGBoost 3.4's `gbtree` booster and scikit-learn wrapper. Many wrapper arguments default to `None` and delegate to the booster.
+### Library defaults
 
-| **Parameter**             | **Effect**                                                                                | **Default**                   |
-| ------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------- |
-| `n_estimators`            | Maximum boosting rounds. Positive integer.                                                | `100`                         |
-| `learning_rate`           | Contribution of each new tree. Range `[0, 1]`.                                            | `0.3`                         |
-| `max_depth`               | Maximum depth. `0` means no limit with histogram training.                                | `6`                           |
-| `min_child_weight`        | Minimum **sum of second derivatives** in a child, not generally a row count. Nonnegative. | `1`                           |
-| `gamma`                   | Minimum unpenalized split gain. Nonnegative.                                              | `0`                           |
-| `reg_lambda`, `reg_alpha` | L2 and L1 penalties on leaf weights. Nonnegative.                                         | `1`, `0`                      |
-| `subsample`               | Fraction of training rows sampled per round. Range `(0, 1]`.                              | `1`                           |
-| `colsample_bytree`        | Fraction of features sampled per tree. Range `(0, 1]`.                                    | `1`                           |
-| `tree_method`             | Split-search algorithm.                                                                   | `"auto"` (currently `"hist"`) |
-| `early_stopping_rounds`   | Validation patience. Requires `eval_set`.                                                 | `None` (disabled)             |
+These defaults apply to the XGBoost 3.4 scikit-learn estimators `XGBClassifier` and `XGBRegressor` with the `gbtree` booster. `None` is the wrapper's argument default. The table shows the effective value and which component supplies it.
+
+Use the four **User defaults** together as a shallow-tree starting point. Pass a separate validation set to `eval_set` for early stopping.
+
+| **Parameter**           | **Effect**                                                                                | **Library default**                                    | **User defaults** |
+| ----------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------- |
+| `n_estimators`          | Maximum boosting rounds. Positive integer.                                                | `None` (wrapper uses `100`)                            | `1000`            |
+| `learning_rate`         | Scales the contribution of each new tree. Range `[0, 1]`.                                 | `None` (booster uses `0.3`)                            | `0.05`            |
+| `max_depth`             | Maximum depth. `0` means no limit with histogram training.                                | `None` (booster uses `6`)                              | `3`               |
+| `min_child_weight`      | Minimum **sum of second derivatives** in a child, not generally a row count. Nonnegative. | `None` (booster uses `1`)                              | --                |
+| `gamma`                 | Minimum unpenalized split gain. Nonnegative.                                              | `None` (booster uses `0`)                              | --                |
+| `reg_lambda`            | L2 penalty on leaf weights. Nonnegative.                                                  | `None` (booster uses `1`)                              | --                |
+| `reg_alpha`             | L1 penalty on leaf weights. Nonnegative.                                                  | `None` (booster uses `0`)                              | --                |
+| `subsample`             | Fraction of training rows sampled per round. Range `(0, 1]`.                              | `None` (booster uses `1`)                              | --                |
+| `colsample_bytree`      | Fraction of features sampled per tree. Range `(0, 1]`.                                    | `None` (booster uses `1`)                              | --                |
+| `tree_method`           | Split-search algorithm.                                                                   | `None` (booster uses `"auto"`, which selects `"hist"`) | --                |
+| `early_stopping_rounds` | Validation patience. Requires `eval_set` when enabled.                                    | `None` (disabled)                                      | `30`              |
+
+### Common parameters
+
+The shallow-tree preset comes from the binary classification example. Select settings on validation data.
+
+| **Parameter**           | **Starting point**                     | **When to change it**                                                  |
+| ----------------------- | -------------------------------------- | ---------------------------------------------------------------------- |
+| `learning_rate`         | Small steps.                          | Try smaller steps if the validation score peaks early. Allow more rounds. |
+| `max_depth`             | Shallow trees.                        | Try deeper trees if shallow trees underfit and validation improves.     |
+| `n_estimators`          | A generous cap with early stopping.   | Raise the cap if the validation metric is still improving at the cap.  |
+| `early_stopping_rounds` | Early stopping on a validation set.   | Increase patience if validation improvements resume after longer gaps. |
 
 ## Tuning
 
-- Start with shallow trees, a small learning rate, and a generous round limit. Use early stopping on the metric that matches the task.
+- Select the learning rate and round limit together. Use early stopping on the metric that matches the task.
 - Tune `max_depth` and `min_child_weight` to control tree complexity. Then test row sampling, feature sampling, and stronger regularization if overfitting persists.
 - For imbalanced binary classes, consider `scale_pos_weight`. Validate its effect on the target metric and probability calibration.
 - Use group-aware or time-aware validation when required. Keep the final test split outside `eval_set` and all tuning decisions.
