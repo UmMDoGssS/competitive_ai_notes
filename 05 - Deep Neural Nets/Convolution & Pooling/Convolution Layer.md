@@ -81,14 +81,14 @@ These are the PyTorch `nn.Conv1d` settings used for ungrouped convolution with z
 
 Use an odd `kernel_size` and keep `dilation=1` for both presets. **Preserve length** uses `stride=1`. **Downsample by 2** uses `stride=2` and rounds the output length up.
 
-| **Parameter**                 | **Effect**                                    | **Library default** | **User defaults** |
-| ----------------------------- | --------------------------------------------- | ------------------- | ----------------- |
-| `in_channels`, `out_channels` | Required input and output channel counts.     | --                  | --                |
-| `kernel_size`                 | Required number of samples per axis.          | --                  | -- |
-| `stride`                      | Spaces window starts.                         | `1`                 | Preserve length: `1`. Downsample by 2: `2`. |
-| `padding`                     | Adds zeros to both sides of each axis.        | `0`                 | `kernel_size // 2` for both presets. |
-| `dilation`                    | Spaces samples within each window.            | `1`                 | --                |
-| `bias`                        | Enables one additive bias per output channel. | `True`              | --                |
+| **Parameter**                 | **Effect**                                    | **Library default** | **User defaults**     |
+| ----------------------------- | --------------------------------------------- | ------------------- | --------------------- |
+| `in_channels`, `out_channels` | Required input and output channel counts.     | --                  | --                    |
+| `kernel_size`                 | Required number of samples per axis.          | --                  | `3`, `5` (for 2D CNN) |
+| `stride`                      | Spaces window starts.                         | `1`                 | --                    |
+| `padding`                     | Adds zeros to both sides of each axis.        | `0`                 | $floor(k' / 2)$       |
+| `dilation`                    | Spaces samples within each window.            | `1`                 | --                    |
+| `bias`                        | Enables one additive bias per output channel. | `True`              | --                    |
 
 # 04. References
 - [PyTorch: `nn.Conv1d`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html) — one-axis shape and parameter conventions.
