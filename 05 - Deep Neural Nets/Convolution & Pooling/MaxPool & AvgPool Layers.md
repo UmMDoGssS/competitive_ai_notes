@@ -7,14 +7,50 @@ Max pooling takes the largest value in each window. Average pooling takes the me
 
 # 02. Theory
 
+## Foundation
+Use a channels-first layout with one pooled axis. Let $abs(cal(B))$ be the batch size and $c$ the channel count.
+Let $vb(X)$ and $vb(Y)$ be the input and output tensors, with lengths $l_"in"$ and $l_"out"$ on the pooled axis.
+Sample index $a$, channel index $j$, input position $t$, and output position $u$ start at zero.
+
+For fixed pooling, $k$ and $s$ are the kernel size and stride, both positive integers.
+The set $cal(W)_u$ contains the input positions for output position $u$, from $b_u$ inclusive to $e_u$ exclusive.
+
+## Assumptions
+Pooling assumes nearby feature values within a channel are related. A local maximum or mean summarizes those values when their exact positions are less important.
+
 ## Formula
-Fixed pooling uses a kernel size $k$ and stride $s$. With no padding, unit dilation, and floor mode, the output length is:
+
+### Forward pass
+For fixed pooling, use no padding, unit dilation, and floor mode. The stride spaces the window starts:
+$$
+b_u &:= s u \
+e_u &:= b_u + k
+$$
+
+Adaptive pooling derives the window bounds from the input length and the requested output length:
+$$
+b_u &:= floor(frac(u l_"in", l_"out")) \
+e_u &:= ceil(frac((u + 1) l_"in", l_"out"))
+$$
+Adaptive windows can overlap.
+
+For each sample and channel, take the maximum or mean over the window:
+$$
+vb(Y)_(a,j,u) := cases(
+  max_(t in cal(W)_u) vb(X)_(a,j,t) & "for max pooling",
+  frac(1, abs(cal(W)_u)) sum_(t in cal(W)_u) vb(X)_(a,j,t) & "for average pooling",
+)
+$$
+
+### Output shape
+Fixed pooling counts the windows that fit. The input length $l_"in"$ must be at least $k$.
 $$
 l_"out" := floor(frac(l_"in" - k, s)) + 1
 $$
-The input length $l_"in"$ must be at least $k$.
+For adaptive pooling, $l_"out"$ is the requested positive `output_size`.
 
-Adaptive pooling computes windows from the input length and the requested `output_size`. These windows can overlap.
+Both variants map $(abs(cal(B)), c, l_"in")$ to $(abs(cal(B)), c, l_"out")$.
+For 2D pooling, apply the window bounds and output-size rules separately to height and width.
 
 # 03. Practical
 
