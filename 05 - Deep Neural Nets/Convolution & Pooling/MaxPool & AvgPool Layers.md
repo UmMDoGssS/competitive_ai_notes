@@ -83,13 +83,11 @@ for pool, expected in [
 
 These settings apply to PyTorch's fixed and adaptive 1D pooling layers.
 
-| **Parameter** | **Effect** | **Library default** |
-| --- | --- | --- |
-| `kernel_size` | Window size for fixed pooling. | -- |
-| `stride` | Step between window starts for fixed pooling. | `None` (uses `kernel_size`) |
-| `output_size` | Output length for adaptive pooling. | -- |
-
-**User preset (fixed pooling):** `kernel_size=2`, `stride=2`.
+| **Parameter** | **Effect**                                    | **Library default**         | **User default**      |
+| ------------- | --------------------------------------------- | --------------------------- | --------------------- |
+| `kernel_size` | Window size for fixed pooling.                | --                          | `(2, 2)` (For 2D CNN) |
+| `stride`      | Step between window starts for fixed pooling. | `None` (uses `kernel_size`) | --                    |
+| `output_size` | Output length for adaptive pooling.           | --                          | --                    |
 
 # 04. References
 - [[Convolution Layer]]
