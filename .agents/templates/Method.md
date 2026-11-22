@@ -53,8 +53,6 @@ tags: [Method]
 
 ## Parameters
 
-### Library defaults
-
 <!-- Name the library and API, and give the version if defaults differ by version. List what each setting controls, any relevant valid values, and what happens if the setting is omitted. Write -- in Library default for required arguments with no default. Use `None` only for the actual API value. Add H4 headings if APIs or variants need separate tables. Keep learned state separate. -->
 
 <!-- Keep User defaults only if this table has a useful starting configuration. Name presets when there are multiple configurations. Explain which values go together and any conditions they require. Write -- for required arguments, for settings that depend on the task, and where the library default is sufficient. These are starting points, not library behavior. -->
@@ -62,14 +60,6 @@ tags: [Method]
 | **Parameter** | **Effect** | **Library default** | **User defaults** |
 | ------------- | ---------- | ------------------- | ----------------- |
 | …             | …          | …                   | …                 |
-
-### Common parameters
-
-<!-- Explain when to depart from the defaults or starting configurations. Add case-specific advice without copying preset values unnecessarily. Omit this subsection if there is no useful guidance. -->
-
-| **Parameter** | **Starting point** | **When to change it** |
-| ------------- | ------------------ | --------------------- |
-| …             | …                  | …                     |
 
 ## Tuning
 
