@@ -40,7 +40,7 @@ Scores are unnormalized. The weights for each query are nonnegative and sum to o
 
 ### Prerequisites and notation
 
-Attention operates on representations such as [[02 - Data & Processing/Modalities & Representaions/Embeddings|embeddings]] or hidden states. See [[02 - Data & Processing/Modalities & Representaions/Sequence Modeling|sequence modeling]] for how models represent ordered inputs.
+Attention operates on representations such as [[02 - Data & Processing/Modalities & Representaions/Embeddings|embeddings]] or hidden states. See [[Sequence Modelling|sequece modelling]] for how models represent ordered inputs.
 
 For one sequence or sequence pair, let $n_q$ be the number of queries and $n_k$ the number of key–value pairs. Individual vectors are columns. The matrices below store their transposes as rows, so each row corresponds to one position. The widths $d_q$, $d_k$, and $d_v$ count the features of a query, a key, and a value, respectively.
 
