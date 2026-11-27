@@ -24,7 +24,7 @@ $$
 vb(x)_i := f(t_i) + vb(p)_i
 $$
 
-The position vector can come from a learned table or a fixed rule, such as a sinusoidal encoding. Addition is one way to supply position information. See [[Tokenization & Sequence Modelling]].
+The position vector can come from a learned table or a fixed rule, such as a sinusoidal encoding. Addition is one way to supply position information. See [[Tokenization]].
 
 ## Example
 
