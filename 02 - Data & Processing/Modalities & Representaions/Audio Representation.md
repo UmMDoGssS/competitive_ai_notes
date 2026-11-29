@@ -10,7 +10,7 @@ Load an audio waveform with librosa or TorchAudio and compute a mel spectrogram 
 
 ## Foundation
 
-| Representation  | What it encodes                                                                                                                          | When to use it                                                                                                                          |
+| **Representation** | **What it encodes**                                                                                                                      | **When to use it**                                                                                                                      |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Waveform        | One sequence of signed amplitude samples per audio channel. The sample rate, in samples per second, determines the time between samples. | Playback, sample-level editing, and models that take a waveform as input.                                                               |
 | Mel spectrogram | Spectral power in mel frequency bands over successive time frames.                                                                       | Inspecting how frequency content changes over time, or supplying features to a speech or audio model that expects mel or log-mel input. |

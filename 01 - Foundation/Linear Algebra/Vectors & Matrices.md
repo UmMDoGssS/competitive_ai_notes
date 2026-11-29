@@ -13,7 +13,7 @@ Shape rules and geometry for linear layers, feature vectors, and batched computa
 Vectors are columns. Let $vb(x), vb(y) in RR^d$, $vb(A) in RR^(m times d)$, and $vb(B) in RR^(d times k)$. Indices start at one.
 A single index selects a vector component. Two indices select a matrix entry by row and column.
 
-| Operation | Definition | Output shape |
+| **Operation** | **Definition** | **Output shape** |
 | --- | --- | --- |
 | Dot product | $vb(x)^T vb(y) = sum_(i=1)^d vb(x)_i vb(y)_i$ | Scalar |
 | Matrix-vector product | $(vb(A) vb(x))_i = sum_(j=1)^d vb(A)_(i,j) vb(x)_j$ | $m times 1$ |

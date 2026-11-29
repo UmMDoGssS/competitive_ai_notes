@@ -59,7 +59,7 @@ $$
 
 ### Encoder and decoder variants
 
-| Block | Self-attention | Additional sublayer |
+| **Block** | **Self-attention** | **Additional sublayer** |
 | --- | --- | --- |
 | Encoder | Bidirectional over valid input positions | None |
 | Decoder-only | Causal: current and earlier valid positions | None in a standard decoder-only block |

@@ -16,7 +16,7 @@ LayerNorm controls the center and scale of activations without depending on othe
 
 For the formulas, combine the normalized trailing axes into one axis of length $d$. Combine the remaining leading axes into one axis of length $m$, or use $m = 1$ if there are none. Index leading positions by $0 <= i < m$ and normalized elements by $0 <= j < d$. Each pair $(i, j)$ selects one activation.
 
-| Object | Shape | Meaning |
+| **Object** | **Shape** | **Meaning** |
 | --- | --- | --- |
 | $vb(X)$, $vb(Y)$ | $(m, d)$ | Input and output tensors after flattening |
 | $vb(mu)$, $vb(v)$ | $(m,)$ | Mean and variance per leading position |

@@ -16,7 +16,7 @@ A **sequence** is an ordered collection of steps. A **step** can be a sensor rea
 
 The **forecast origin** is the time at which you make a prediction. The **lookback** is the history you include as input. The **horizon** is how far ahead you predict, measured in steps or elapsed time.
 
-| Prediction task                   | Inputs and targets for the series `[5, 6, 8, 9]`                                             |
+| **Prediction task**               | **Inputs and targets for the series `[5, 6, 8, 9]`**                                         |
 | --------------------------------- | -------------------------------------------------------------------------------------------- |
 | One step from one origin          | Use `[5, 6]` to predict `8`.                                                                 |
 | Several steps from one origin     | Use `[5, 6]` to predict `[8, 9]`.                                                            |
@@ -36,7 +36,7 @@ If all predictions share one origin after the history window, they can use the e
 
 Before batching, keep each history as a sequence of feature vectors with shape `(steps, features)`. Use the same feature count and data type across histories. Retain each history's length before padding. For packing, every length must be positive and count exactly the real steps at the start of its row.
 
-| Batch item            | Shape                               | Meaning                                                          |
+| **Batch item**        | **Shape**                           | **Meaning**                                                      |
 | --------------------- | ----------------------------------- | ---------------------------------------------------------------- |
 | Padded histories      | `(batch, steps, features)`          | `steps` is the longest history in the batch.                     |
 | Original lengths      | `(batch,)`                          | Number of real steps in each history.                            |
@@ -58,7 +58,7 @@ Before batching, keep each history as a sequence of feature vectors with shape `
 
 Batch two numeric series, `[0, 12, 14]` and `[5, 6, 8, 9]`, for next-step prediction. Keep the batch as a dense tensor. The first zero is a real measurement. Right-padding adds a second zero to its input row.
 
-| Series | Padded input | Padded target | True length |
+| **Series** | **Padded input** | **Padded target** | **True length** |
 | ------ | ------------ | ------------- | ----------- |
 | Short | `[0, 12, 0]` | `[12, 14, 0]` | 2 |
 | Long | `[5, 6, 8]` | `[6, 8, 9]` | 3 |

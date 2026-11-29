@@ -29,7 +29,7 @@ $$
 vb(Theta)_t <- vb(Theta)_(t-1) - eta_t vb(g)_t
 $$
 
-| Method                            | Examples per update           |
+| **Method**                        | **Examples per update**       |
 | --------------------------------- | ----------------------------- |
 | Full-batch gradient descent       | All $n$                       |
 | Stochastic gradient descent (SGD) | One                           |

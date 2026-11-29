@@ -16,7 +16,7 @@ Choose token units that balance vocabulary size, sequence length, and coverage. 
 
 The **vocabulary** maps token pieces to unique IDs. **Special tokens** reserve IDs for roles such as unknown input (`UNK`), beginning of sequence (`BOS`), end of sequence (`EOS`), and padding (`PAD`). The receiving model defines which roles it uses and which IDs it expects.
 
-| Unit      | What it represents                        | Main tradeoff                                                                                                                      |
+| **Unit**  | **What it represents**                    | **Main tradeoff**                                                                                                                  |
 | --------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Word      | A word or other unit from a boundary rule | Familiar units, but unseen words may become `UNK`.                                                                                 |
 | Character | A Unicode code point in this note         | Smaller units, but longer sequences than a word vocabulary usually produces. A visible character can contain multiple code points. |
@@ -254,7 +254,7 @@ if __name__ == "__main__":
 
 ## Limitations
 
-| Symptom                                   | First check                                                                                                 |
+| **Symptom**                               | **First check**                                                                                             |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Unknown IDs appear in familiar text.      | Inspect the training alphabet, character coverage, and fallback policy.                                     |
 | Decoding changes spaces or Unicode forms. | Decode before truncation. Check the normalizer, whitespace settings, and handling of special tokens.        |
@@ -283,7 +283,7 @@ To retain full byte coverage, keep all 256 byte symbols in the alphabet. This is
 
 ### Sentencepiece library
 
-| **Parameter** *(`SentencePieceTrainer.train`)* | **Effect**                                                                                                  | **Library default** |
+| **Parameter *(`SentencePieceTrainer.train`)*** | **Effect**                                                                                                  | **Library default** |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------- |
 | `model_type`                                   | Selects the segmentation algorithm, for example `unigram` or `bpe`.                                         | `"unigram"`         |
 | `vocab_size`                                   | Target size, including reserved pieces.                                                                     | `8000`              |

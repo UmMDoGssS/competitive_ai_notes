@@ -45,7 +45,7 @@ Enable `nesterov=True` with positive momentum and `dampening=0` for Nesterov mom
 
 These values are starting points, not universal defaults:
 
-| Parameter | Effect | Starting point |
+| **Parameter** | **Effect** | **Starting point** |
 | --- | --- | --- |
 | `lr` | Controls update scale. Reduce it if training diverges. | SGD: `1e-2`; Adam/AdamW: `1e-3` |
 | `momentum` | Retains gradient directions in SGD. | `0.9` |
@@ -57,7 +57,7 @@ These values are starting points, not universal defaults:
 The examples advance the scheduler once per epoch. Schedule lengths count calls, not necessarily epochs.
 Choose one scheduling alternative. Use `mode="min"` for validation loss or `mode="max"` for a metric where higher is better.
 
-| Schedule | Behavior | Main settings |
+| **Schedule** | **Behavior** | **Main settings** |
 | --- | --- | --- |
 | `StepLR` | Multiplies the rate at fixed intervals. | `step_size`, `gamma` |
 | `CosineAnnealingLR` | Follows a cosine curve over the planned horizon, without restarts. | `T_max`, `eta_min` |

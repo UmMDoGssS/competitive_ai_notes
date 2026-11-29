@@ -12,7 +12,7 @@ Minima and convexity used in model training. The theory behind how optimization 
 
 Flatten parameters into $vb(Theta) in RR^d$. Training minimizes a scalar loss $cal(L)(vb(Theta))$.
 
-| Term | Meaning |
+| **Term** | **Meaning** |
 | --- | --- |
 | Local minimum | No nearby parameter vector has a smaller loss. |
 | Global minimum | No parameter vector in the domain has a smaller loss. |

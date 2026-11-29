@@ -13,7 +13,7 @@ Like a [[Linear Layer]], it is affine with bias and does not include an activati
 
 Use a channels-first layout with $r >= 1$ convolved axes and batch size $abs(cal(B))$. Batch, channel, and position indices start at zero. Axis labels run from $1$ to $r$.
 
-| Object  | Shape                                                   | Meaning                |
+| **Object** | **Shape**                                               | **Meaning**            |
 | ------- | ------------------------------------------------------- | ---------------------- |
 | $vb(X)$ | $(abs(cal(B)), c_"in", l_("in",1), dots, l_("in",r))$    | Input batch            |
 | $vb(W)$ | $(c_"out", c_"in", k_1, dots, k_r)$                      | Learned kernel weights |

@@ -57,7 +57,7 @@ $$
 
 The **kernel trick** evaluates this product without constructing $phi(vb(x))$. The classifier remains linear in feature space but can be nonlinear in the original features. For an infinite-dimensional map, interpret the product as the feature-space inner product.
 
-| Kernel | Formula | Main behavior |
+| **Kernel** | **Formula** | **Main behavior** |
 | --- | --- | --- |
 | Linear | $k(vb(x), vb(z)) := vb(x)^T vb(z)$ | A linear boundary in the supplied features. |
 | Polynomial | $k(vb(x), vb(z)) := (gamma vb(x)^T vb(z) + a)^r$ | Interactions up to degree $r$ when $a > 0$. |

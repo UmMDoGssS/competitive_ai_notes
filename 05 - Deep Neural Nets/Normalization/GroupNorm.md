@@ -18,7 +18,7 @@ Let $n$ be the batch size, $c$ the channel count, and $g$ the group count. Each 
 
 Index samples by $0 <= i < n$, groups by $0 <= j < g$, channels by $0 <= k < c$, and spatial positions by $0 <= p < s$. Each triple $(i, k, p)$ selects one activation. Channel $k$ belongs to group $f(k) := floor(k / q)$.
 
-| Object | Shape | Meaning |
+| **Object** | **Shape** | **Meaning** |
 | --- | --- | --- |
 | $vb(X)$, $vb(Y)$ | $(n, c, s)$ | Input and output tensors after flattening the spatial axes |
 | $vb(M)$, $vb(V)$ | $(n, g)$ | Mean and variance per sample and group |

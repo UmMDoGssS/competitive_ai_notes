@@ -6,7 +6,7 @@ This Obsidian vault is a personal knowledge base for a 2026 IOAI bronze medalist
 
 Organize knowledge notes by subject using the following folders:
 
-| Folder | Contents |
+| **Folder** | **Contents** |
 | --- | --- |
 | `00 - Problems/` | A history of all problems worked on. |
 | `01 - Foundation/` | Mathematical foundations, mainly probability and linear algebra. |
@@ -26,6 +26,8 @@ Store each problem note at:
 ## Markdown formatting
 
 Leave exactly one blank line above and below every Markdown heading. If a file has no frontmatter, its first H1 heading may start on the first line.
+
+Use `**bold**` for the full contents of every Markdown table header cell, including in templates.
 
 ## Templates
 
@@ -68,7 +70,7 @@ Apply these conventions to math authored or adapted for knowledge notes. Preserv
 
 ### Values and functions
 
-| Object                | Convention                                                                                                         | Typst examples         |
+| **Object**            | **Convention**                                                                                                     | **Typst examples**     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Scalar                | Plain lowercase Latin or Greek letter                                                                              | `a`, `alpha`           |
 | Vector                | Lowercase Latin or Greek letter styled with `vb`                                                                   | `vb(x)`, `vb(alpha)`   |
@@ -109,7 +111,7 @@ For example, `$vb(y) := f(vb(x))$` uses a plain function name even though its ou
 
 Use `abs(...)` and `norm(...)`, not manually written `|...|` or `||...||` delimiters. Their mathematical meanings depend on the operand:
 
-| Notation                                                         | Meaning                                                                          |
+| **Notation**                                                     | **Meaning**                                                                      |
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `abs(a)` for a scalar                                            | Absolute value                                                                   |
 | `abs(vb(x))`, `abs(vb(W))`, or a higher-rank tensor inside `abs` | Total number of scalar elements (`numel`), not a norm or componentwise magnitude |

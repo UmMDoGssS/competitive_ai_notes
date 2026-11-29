@@ -17,7 +17,7 @@ Train the model to minimize the mean squared or absolute difference between pred
 Let $m$ be the output width and $abs(cal(B))$ the batch size. Both are positive integers.
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]].
 
-| Object       | Space                      | Meaning                 |
+| **Object**   | **Space**                  | **Meaning**             |
 | ------------ | -------------------------- | ----------------------- |
 | $vb(hat(y))$ | $RR^m$                     | Predicted output vector |
 | $vb(y)$      | $RR^m$                     | Target output vector    |

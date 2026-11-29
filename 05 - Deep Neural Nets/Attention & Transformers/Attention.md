@@ -44,7 +44,7 @@ Attention operates on representations such as [[02 - Data & Processing/Modalitie
 
 For one sequence or sequence pair, let $n_q$ be the number of queries and $n_k$ the number of key–value pairs. Individual vectors are columns. The matrices below store their transposes as rows, so each row corresponds to one position. The widths $d_q$, $d_k$, and $d_v$ count the features of a query, a key, and a value, respectively.
 
-| Matrix           | Shape           | Contents                         |
+| **Matrix**       | **Shape**       | **Contents**                     |
 | ---------------- | --------------- | -------------------------------- |
 | $vb(Q)$          | $n_q times d_q$ | Queries                          |
 | $vb(K)$          | $n_k times d_k$ | Keys                             |

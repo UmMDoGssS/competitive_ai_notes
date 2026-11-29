@@ -18,7 +18,7 @@ BatchNorm is common in convolutional neural networks ([[CNN|CNNs]]) because it f
 
 For the formulas, combine the batch axis and any sequence or spatial axes into one axis of length $m$. Let $c$ be the channel count. Index positions on the combined axis by $0 <= i < m$ and channels by $0 <= j < c$. Each pair $(i, j)$ selects one activation.
 
-| Object | Shape | Meaning |
+| **Object** | **Shape** | **Meaning** |
 | --- | --- | --- |
 | $vb(X)$, $vb(Y)$ | $(m, c)$ | Input and output tensors |
 | $vb(mu)_"batch"$, $vb(v)_"batch"$ | $(c,)$ | Batch mean and variance per channel |
@@ -43,7 +43,7 @@ PyTorch initializes the learned scale to one and the learned shift to zero. A di
 
 ### Training and evaluation
 
-| `track_running_stats` | Training mode | Evaluation mode |
+| **`track_running_stats`** | **Training mode** | **Evaluation mode** |
 | --- | --- | --- |
 | `True` (default) | Uses batch statistics and updates the running mean and variance. | Uses running statistics without updating them. |
 | `False` | Uses batch statistics. | Uses batch statistics. |
@@ -60,7 +60,7 @@ $$
 
 Use a floating-point tensor with channels on axis 1. The output preserves the input shape. Set `num_features` to the channel count $c$. The other axes are batch size $n$, sequence length $l$, depth $d$, height $H$, and width $W$.
 
-| PyTorch layer | Input shape |
+| **PyTorch layer** | **Input shape** |
 | --- | --- |
 | `nn.BatchNorm1d` | $(n, c)$ or $(n, c, l)$ |
 | `nn.BatchNorm2d` | $(n, c, H, W)$ |

@@ -12,7 +12,7 @@ Load images with Pillow or OpenCV, then use torchvision v2 to set their layout, 
 
 A raster image is a grid of pixels, with one or more channel values at each pixel.
 
-| Image mode | Values at each pixel |
+| **Image mode** | **Values at each pixel** |
 | --- | --- |
 | Grayscale | One intensity value. |
 | RGB | Red, green, and blue values. |

@@ -18,7 +18,7 @@ Let $cal(B)$ be a nonempty batch with size $abs(cal(B))$. Let $m$ be the number 
 
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]]. Sample index $i$ and output index $j$ start at one in the formulas. Use natural logarithms.
 
-| Object       | Space                          | Meaning                      |
+| **Object**   | **Space**                      | **Meaning**                  |
 | ------------ | ------------------------------ | ---------------------------- |
 | $vb(z)$      | $RR^m$                         | Logit vector                 |
 | $vb(hat(y))$ | $(0, 1)^m$                     | Predicted probability vector |
@@ -69,7 +69,7 @@ $$
 
 For batches with one row per sample, PyTorch expects floating-point logits:
 
-| PyTorch loss           | Logit shape        | Target shape and type                                                                                   |
+| **PyTorch loss**       | **Logit shape**    | **Target shape and type**                                                                               |
 | ---------------------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
 | `nn.CrossEntropyLoss`  | $(abs(cal(B)), m)$ | Class indices: $(abs(cal(B)),)$, `torch.long`. Valid indices are `0` through `m - 1`.                   |
 | `nn.CrossEntropyLoss`  | $(abs(cal(B)), m)$ | Class distributions: same shape as logits, floating point. Entries are in `[0, 1]` and rows sum to one. |

@@ -69,7 +69,7 @@ Both input axes must be at least $2^n$ for all $n$ pooling stages to fit.
 
 Choose whether to use global average pooling (GAP) before flattening:
 
-| Head                                           | Shape per sample before flattening | FC input width            |
+| **Head**                                       | **Shape per sample before flattening** | **FC input width**        |
 | ---------------------------------------------- | ---------------------------------- | ------------------------- |
 | With GAP: `AdaptiveAvgPool2d((1, 1))`          | $(c_n, 1, 1)$                      | $c_n$                     |
 | Without GAP: flatten the feature maps directly | $(c_n, H_n, W_n)$                  | $c_n times H_n times W_n$ |

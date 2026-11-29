@@ -14,7 +14,7 @@ With bias, the transformation is affine rather than strictly linear. The layer d
 Let $n$ be the input width, $m$ the output width, and $abs(cal(B))$ the batch size. Assume positive integer widths and batch size.
 Individual vectors are columns. A batch stores samples as rows, as in [[Vectors & Matrices]].
 
-| Object  | Space                      | Meaning               |
+| **Object** | **Space**                  | **Meaning**           |
 | ------- | -------------------------- | --------------------- |
 | $vb(x)$ | $RR^n$                     | One input vector      |
 | $vb(W)$ | $RR^(m times n)$           | Learned weight matrix |
@@ -69,7 +69,7 @@ If `bias=False`, omit the bias terms and bias gradient.
 
 `nn.Linear(in_features=in_dim, out_features=out_dim)` transforms only the last input dimension. It preserves all leading dimensions and does not flatten the input.
 
-| Input                  | Output                  | Interpretation                                   |
+| **Input**              | **Output**              | **Interpretation**                               |
 | ---------------------- | ----------------------- | ------------------------------------------------ |
 | `(in_dim,)`            | `(out_dim,)`            | One sample                                       |
 | `(BATCH_SIZE, in_dim)` | `(BATCH_SIZE, out_dim)` | Row batch                                        |

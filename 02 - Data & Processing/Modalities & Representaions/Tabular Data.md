@@ -25,7 +25,7 @@ A pandas data type (`dtype`) describes how pandas represents the values, not wha
 
 **Storage formats.** Some files store rows directly. Others store arrays, columns, or sheets that you read as a table.
 
-| Format                        | How the file stores the table                                                                                          |
+| **Format**                    | **How the file stores the table**                                                                                      |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | CSV (`.csv`) and TSV (`.tsv`) | Text records with fields separated by commas or tabs, respectively. The first record can contain column names.         |
 | JSON Lines (`.jsonl`)         | One JSON value per line. For tabular data, each line usually contains one object, and its keys name the columns.       |
@@ -47,7 +47,7 @@ Locate the file and its dataset description. Identify what one row represents, w
 1. Import pandas with `import pandas as pd`.
 2. Choose the call that matches the file layout. Assign the returned DataFrame to `df`.
 
-| File layout | pandas call |
+| **File layout** | **pandas call** |
 | --- | --- |
 | CSV | `pd.read_csv(path)` |
 | TSV | `pd.read_csv(path, sep="\t")` |
@@ -85,7 +85,7 @@ Compare each non-null count with the total number of rows. The difference is the
 2. Read the numeric statistics where they make sense. For example, the mean of an identifier is not useful.
 3. Run `df.describe(include="all")` to include text and categorical columns.
 
-| Output row          | Meaning for a numeric column                                             |
+| **Output row**      | **Meaning for a numeric column**                                         |
 | ------------------- | ------------------------------------------------------------------------ |
 | `count`             | Number of non-missing values.                                            |
 | `mean`, `std`       | Arithmetic mean and sample standard deviation of the non-missing values. |

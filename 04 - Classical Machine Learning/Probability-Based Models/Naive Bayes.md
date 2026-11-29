@@ -37,7 +37,7 @@ The denominator is shared across classes and does not affect this choice. The es
 
 Choose the estimator to match the feature representation:
 
-| Estimator | Suitable inputs |
+| **Estimator** | **Suitable inputs** |
 | --- | --- |
 | `GaussianNB` | Continuous values, modeled as normal within each class and feature. |
 | `MultinomialNB` | Nonnegative counts, often from text. TF-IDF can also work. |
